@@ -3,7 +3,7 @@
 
   const CONTACTS = {
     phone: '+7 904 937-44-68',
-    maxUrl: '', // If a direct max.ru/u/... link is provided, it opens directly; otherwise opens max.ru + copies phone
+    maxUrl: '',
     vkUrl: 'https://vk.com/id676177011'
   };
 
@@ -154,10 +154,8 @@
 
   passEl.addEventListener('pointermove', (e) => {
     if (!dragging) return;
-    const nx = e.clientX - startX;
-    const ny = e.clientY - startY;
-    px = Math.max(-95, Math.min(95, nx));
-    py = Math.max(-45, Math.min(65, ny));
+    px = Math.max(-95, Math.min(95, e.clientX - startX));
+    py = Math.max(-45, Math.min(65, e.clientY - startY));
   });
 
   function stopDrag() {
@@ -173,30 +171,30 @@
 
   tickPhysics();
 
-  /* ---------------- 01 · PORTFOLIO CASES + LIVE MODAL ---------------- */
+  /* ---------------- 01 · PORTFOLIO CASES (EXACT BENCHMARKS: TRAVLA -> HAMELEON -> GUBAHA) ---------------- */
   const CASES = [
     {
       id: 'gubaha',
       tier: 'prem',
-      tierLabel: 'Премиум',
-      price: '10 000 – 15 000 ₽',
+      tierLabel: 'Ультра · Эталон',
+      price: '8 500 – 12 000 ₽',
       niche: 'Туризм · Прокат снегоходов · Губаха',
       title: 'ЭСКАРП · Снегоходные туры',
-      desc: 'Живая погода Губахи через API с автоподбором одежды, 2D-профиль высот хребта с ползунком, конструктор именных PNG-сертификатов и калькулятор брони.',
-      tags: ['Погода API', '2D-рельеф', 'PNG-сертификат', 'Админка'],
+      desc: 'Живая погода Губахи через API с автоподбором одежды, 2D-профиль высот хребта с ползунком, конструктор именных PNG-сертификатов, снегопад и калькулятор брони.',
+      tags: ['Погода API', '2D-рельеф', 'PNG-сертификат', '30 дн. правок'],
       url: 'https://ord1nary19.github.io/gubaha-snegohod/?v=2',
       shortUrl: 'ord1nary19.github.io/gubaha-snegohod',
       gradient: 'linear-gradient(135deg, #162B3A 0%, #24465C 55%, #B84925 100%)'
     },
     {
       id: 'hameleon',
-      tier: 'prem',
-      tierLabel: 'Премиум',
-      price: '10 000 – 15 000 ₽',
+      tier: 'opt',
+      tierLabel: 'Средний · Эталон',
+      price: '5 000 – 7 500 ₽',
       niche: 'Мебель и кухни на заказ · Оренбург',
       title: 'Салон кухонь «Хамелеон»',
-      desc: 'Брендовый шоурум в Bento-стиле: живой переключатель «Эффект Хамелеона» (4 цветовые темы), калькулятор с загрузкой фото помещения и смена цен с телефона.',
-      tags: ['4 живые палитры', 'Калькулятор + фото', 'Админка ПИН'],
+      desc: 'Брендовый шоурум: живой переключатель «Эффект Хамелеона» (4 цветовые палитры), калькулятор кухни с загрузкой фото помещения и управление ценами с телефона.',
+      tags: ['4 живые палитры', 'Калькулятор + фото', 'Админка ПИН', 'Домен .ru'],
       url: 'https://ord1nary19.github.io/hameleon-kuhni/',
       shortUrl: 'ord1nary19.github.io/hameleon-kuhni',
       gradient: 'linear-gradient(135deg, #1E241E 0%, #2E3D28 55%, #84B835 100%)'
@@ -204,8 +202,8 @@
     {
       id: 'bankrotstvo',
       tier: 'opt',
-      tierLabel: 'Оптимальный',
-      price: '6 000 – 9 000 ₽',
+      tierLabel: 'Средний',
+      price: '5 000 – 7 500 ₽',
       niche: 'Юридические услуги · ФЗ-127',
       title: 'Спокойный выход · Банкротство',
       desc: 'Мягкий квиз на 5 шагов с личным PDF-планом, симулятор «До / После», тренажёр ответов коллекторам, расчёт прожиточного минимума и ночной режим.',
@@ -217,8 +215,8 @@
     {
       id: 'zoomir',
       tier: 'opt',
-      tierLabel: 'Оптимальный',
-      price: '6 000 – 9 000 ₽',
+      tierLabel: 'Средний',
+      price: '5 000 – 7 500 ₽',
       niche: 'Розничный магазин · Орск',
       title: 'ЗООМИР · Витрина магазина',
       desc: 'Удобный каталог-витрина по категориям и готовым наборам, сборщик заказа со скидкой 10% прямо в ВК и мобильная админка товаров, цен и наличия.',
@@ -230,12 +228,12 @@
     {
       id: 'travla',
       tier: 'base',
-      tierLabel: 'Базовый',
-      price: '3 000 – 5 000 ₽',
+      tierLabel: 'Базовый · Эталон',
+      price: '2 500 – 4 000 ₽',
       niche: 'Срочные выездные услуги · Челябинск',
-      title: 'Дезинсекция и обработка 74',
-      desc: 'Чистый утилитарный лендинг под горячий спрос: понятный прайс по комнатам, калькулятор с прикреплением фото, памятка подготовки и смена цен с телефона.',
-      tags: ['Прайс-лист', 'Расчёт + фото', 'Админка цен'],
+      title: 'Дезинфекция и обработка 74',
+      desc: 'Чистый рабочий лендинг под горячий спрос: понятный прайс по комнатам, расчёт стоимости с прикреплением фото, памятка подготовки и быстрые заявки.',
+      tags: ['Прайс-лист', 'Расчёт + фото', 'Быстрый старт'],
       url: 'https://ord1nary19.github.io/travla-klopov-74/?v=7',
       shortUrl: 'ord1nary19.github.io/travla-klopov-74',
       gradient: 'linear-gradient(135deg, #132A4A 0%, #1E4B8A 60%, #4C8EE6 100%)'
@@ -244,11 +242,11 @@
       id: 'gladiator',
       tier: 'base',
       tierLabel: 'Базовый',
-      price: '3 000 – 5 000 ₽',
+      price: '2 500 – 4 000 ₽',
       niche: 'Спортивный клуб · Магнитогорск',
       title: 'Клуб самбо «Гладиатор»',
       desc: 'Чёткий одностраничник для спортивной секции: направления тренировок, расписание групп, блок тренеров и быстрая запись на пробную тренировку.',
-      tags: ['Расписание', 'Запись онлайн', 'Быстрый старт'],
+      tags: ['Расписание', 'Запись онлайн', 'Визитка'],
       url: 'https://ord1nary19.github.io/gladiator-sambo/',
       shortUrl: 'ord1nary19.github.io/gladiator-sambo',
       gradient: 'linear-gradient(135deg, #2A1417 0%, #5B1E24 60%, #C83E3B 100%)'
@@ -353,15 +351,52 @@
     document.getElementById('brief').scrollIntoView({ behavior: 'smooth' });
   });
 
-  document.querySelectorAll('.mini-case-link').forEach((btn) => {
+  document.querySelectorAll('[data-open-live]').forEach((btn) => {
     btn.addEventListener('click', () => openLiveModal(btn.getAttribute('data-open-live')));
   });
+
+  /* ---------------- 03 · INTERACTIVE 2-COLUMN CALCULATOR ---------------- */
+  const BASE_TYPES = {
+    landing: { label: 'Сайт услуг / визитка', price: 2500, days: '1 день' },
+    quiz: { label: 'Сайт с квизом / расчётом', price: 3500, days: '1–2 дня' },
+    catalog: { label: 'Витрина / магазин товаров', price: 4500, days: '2 дня' },
+    flagship: { label: 'Ультра-флагман с эксклюзивом', price: 7500, days: '2–3 дня' }
+  };
+
+  let calcType = 'quiz';
+  let currentRecBenchmarkId = 'hameleon';
+  let lastCalcSummary = '';
+
+  function setCheck(optKey, val) {
+    const el = document.querySelector(`#calcChecks input[data-opt="${optKey}"]`);
+    if (el) el.checked = val;
+  }
 
   document.querySelectorAll('.js-pick-tier').forEach((btn) => {
     btn.addEventListener('click', () => {
       const t = btn.getAttribute('data-tier');
-      const map = { base: 'landing', opt: 'quiz', prem: 'flagship' };
-      calcType = map[t] || 'quiz';
+      if (t === 'base') {
+        calcType = 'landing';
+        setCheck('admin', false);
+        setCheck('calc', false);
+        setCheck('palette', false);
+        setCheck('domain', true);
+        setCheck('ultra', false);
+      } else if (t === 'opt') {
+        calcType = 'quiz';
+        setCheck('admin', true);
+        setCheck('calc', true);
+        setCheck('palette', true);
+        setCheck('domain', true);
+        setCheck('ultra', false);
+      } else {
+        calcType = 'flagship';
+        setCheck('admin', true);
+        setCheck('calc', true);
+        setCheck('palette', true);
+        setCheck('domain', true);
+        setCheck('ultra', true);
+      }
       document.querySelectorAll('#calcTypes .calc-type-btn').forEach((b) => {
         b.classList.toggle('is-active', b.getAttribute('data-ctype') === calcType);
       });
@@ -370,66 +405,71 @@
     });
   });
 
-  /* ---------------- 03 · INTERACTIVE 2-COLUMN CALCULATOR ---------------- */
-  const BASE_TYPES = {
-    landing: { label: 'Сайт услуг / визитка', price: 3500, days: '1–2 дня' },
-    quiz: { label: 'Сайт с квизом / расчётом', price: 4500, days: '2 дня' },
-    catalog: { label: 'Витрина / магазин товаров', price: 6000, days: '2–3 дня' },
-    flagship: { label: 'Авторский флагман с вау-фишками', price: 8500, days: '3–4 дня' }
-  };
-
-  let calcType = 'quiz';
-  let lastCalcSummary = '';
-
   function updateCalc() {
     const base = BASE_TYPES[calcType];
     let total = base.price;
-    const features = [base.label, '0 ₽/мес хостинг (HTTPS) + передача исходников'];
+    const features = [base.label, 'Бесплатный живой пробник за 0 ₽ до оплаты', '0 ₽/мес хостинг (HTTPS) + исходники'];
+    let hasUltra = false;
 
     document.querySelectorAll('#calcChecks input[type="checkbox"]').forEach((cb) => {
       if (cb.checked) {
         total += Number(cb.getAttribute('data-add') || 0);
         features.push(cb.getAttribute('data-label'));
+        if (cb.getAttribute('data-opt') === 'ultra') hasUltra = true;
       }
     });
 
-    if (total > 15000) total = 15000;
+    if (total > 12000) total = 12000;
 
-    let tierName = 'БАЗОВЫЙ (3–5к)';
+    let tierName = 'БАЗОВЫЙ (2.5–4к)';
     let levelText = `Базовый · ${base.days}`;
     let fillPct = 34;
+    let benchId = 'travla';
+    let benchName = 'Дезинфекция 74 (Базовый)';
 
-    if (total >= 10000) {
-      tierName = 'ПРЕМИУМ · ФЛАГМАН (10–15к)';
-      levelText = 'Премиум · 3–4 дня';
-      fillPct = 94;
-    } else if (total >= 6000) {
-      tierName = 'ОПТИМАЛЬНЫЙ (6–9к)';
-      levelText = 'Оптимальный · 2–3 дня';
+    if (calcType === 'flagship' || hasUltra || total >= 8500) {
+      tierName = 'УЛЬТРА · ПРЕМИУМ (8.5–12к)';
+      levelText = 'Ультра · 2–3 дня';
+      fillPct = 96;
+      benchId = 'gubaha';
+      benchName = 'Снегоходы Губаха · ЭСКАРП (Ультра)';
+    } else if (total >= 4500 || calcType === 'quiz' || calcType === 'catalog') {
+      tierName = 'СРЕДНИЙ · ВСЁ ВКЛЮЧЕНО (5–7.5к)';
+      levelText = 'Средний · 1–2 дня';
       fillPct = 66;
+      benchId = 'hameleon';
+      benchName = 'Кухни «Хамелеон» (Средний)';
     }
 
-    document.getElementById('recTierBadge').textContent = `РЕКОМЕНДУЕМ: ${tierName}`;
+    currentRecBenchmarkId = benchId;
+
+    document.getElementById('recTierBadge').textContent = `КЛАСС: ${tierName}`;
     document.getElementById('recPrice').textContent = `${total.toLocaleString('ru-RU')} ₽`;
     document.getElementById('recLevelText').textContent = levelText;
     document.getElementById('recMeterFill').style.width = `${fillPct}%`;
+    document.getElementById('recBenchmarkName').textContent = benchName;
     document.getElementById('recFeaturesList').innerHTML = features.map((f) => `<li>✓ ${f}</li>`).join('');
 
     lastCalcSummary = [
       'Здравствуйте! Рассчитал сайт на SHIFT STUDIO:',
       `• Формат: ${base.label}`,
-      `• Уровень: ${tierName}`,
+      `• Класс: ${tierName}`,
       `• Ориентировочный бюджет: ${total.toLocaleString('ru-RU')} ₽ (под ключ, без абонентки)`,
-      `• Состав: ${features.slice(2).join(', ') || 'базовая комплектация'}`,
-      'Хочу обсудить бесплатный пробный прототип.'
+      `• Опции: ${features.slice(3).join(', ') || 'базовый набор'}`,
+      'Хочу получить бесплатный живой пробник за 0 ₽.'
     ].join('\n');
   }
+
+  document.getElementById('recBenchmarkBtn').addEventListener('click', () => {
+    openLiveModal(currentRecBenchmarkId);
+  });
 
   document.querySelectorAll('#calcTypes .calc-type-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('#calcTypes .calc-type-btn').forEach((b) => b.classList.remove('is-active'));
       btn.classList.add('is-active');
       calcType = btn.getAttribute('data-ctype');
+      if (calcType === 'flagship') setCheck('ultra', true);
       updateCalc();
     });
   });
@@ -445,7 +485,7 @@
   /* ---------------- 05 · COUPON & BRIEF TERMINAL ---------------- */
   const couponBanner = document.getElementById('couponBanner');
   function triggerCoupon() {
-    openMaxChannel('Здравствуйте! Промокод SHIFT-0₽ — хочу получить бесплатный живой прототип сайта под свой бизнес.');
+    openMaxChannel('Здравствуйте! Промокод SHIFT-0₽ — хочу получить бесплатный живой пробник сайта под свой бизнес.');
   }
   couponBanner.addEventListener('click', triggerCoupon);
   couponBanner.addEventListener('keydown', (e) => {
@@ -462,7 +502,7 @@
 
   function buildBriefText() {
     return [
-      'Здравствуйте! Пишу с сайта SHIFT STUDIO — нужен бесплатный прототип:',
+      'Здравствуйте! Пишу с сайта SHIFT STUDIO — нужен бесплатный пробник за 0 ₽:',
       `• Ниша: ${briefNiche}`,
       `• Компания / город: ${briefBiz.value.trim() || 'уточним в чате'}`,
       briefLink.value.trim() ? `• Ссылка на ВК / 2ГИС: ${briefLink.value.trim()}` : null
