@@ -1,47 +1,65 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-accent="volt">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SHIFT STUDIO — Сайты, калькуляторы и каталоги для бизнеса без абонентки</title>
-  <meta name="description" content="Разработка сайтов под ключ от 2 500 ₽ без абонентки. Бесплатный живой пробник за 0 ₽ на любом тарифе до оплаты. Базовый, Средний «всё включено» и Ультра с эксклюзивными фишками." />
+  <meta name="description" content="Разработка сайтов под ключ от 2 500 ₽ без абонентки. Живой генератор прототипа прямо на странице. Бесплатный живой пробник за 0 ₽ на любом тарифе до оплаты." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Onest:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230B0E14'/%3E%3Cpath d='M18 42L32 18L46 42H36L32 34L28 42H18Z' fill='%23F05438'/%3E%3Ccircle cx='32' cy='46' r='3.5' fill='%23FFFFFF'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306080B'/%3E%3Cpath d='M16 44L32 16L48 44H37L32 34.5L27 44H16Z' fill='%23BAFF29'/%3E%3Ccircle cx='32' cy='48' r='3.5' fill='%2338BDF8'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
+  <!-- TOP LASER SCROLL PROGRESS -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgress"></div>
+  </div>
+
   <!-- HEADER -->
-  <header class="header">
+  <header class="header" id="siteHeader">
     <div class="container header__inner">
       <a href="#top" class="brand" aria-label="SHIFT STUDIO на главную">
         <span class="brand__mark" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <path d="M5 17L12 5L19 17H14.6L12 12.4L9.4 17H5Z" fill="#F05438"/>
-            <circle cx="12" cy="19" r="1.7" fill="#FFFFFF"/>
+            <path d="M4.5 17.5L12 4.5L19.5 17.5H14.8L12 12.6L9.2 17.5H4.5Z" fill="currentColor"/>
+            <circle cx="12" cy="19.2" r="1.7" fill="#38BDF8"/>
           </svg>
         </span>
         <span class="brand__text">
           <strong>SHIFT STUDIO</strong>
-          <small>Сайты под ключ · РФ</small>
+          <small class="mono">PURE CODE · 0 ₽/МЕС</small>
         </span>
       </a>
 
       <nav class="nav" aria-label="Навигация">
+        <a href="#live-builder">Симулятор</a>
         <a href="#cases">Кейсы (6)</a>
+        <a href="#compare">vs Тильда</a>
         <a href="#pricing">Тарифы</a>
         <a href="#calculator">Калькулятор</a>
-        <a href="#process">Этапы</a>
-        <a href="#brief">Быстрый бриф</a>
-        <a href="#faq">Вопросы</a>
+        <a href="#brief">Бриф</a>
       </nav>
 
       <div class="header__actions">
+        <!-- LIVE ACCENT THEME SWITCHER -->
+        <div class="accent-switcher" id="accentSwitcher" role="group" aria-label="Цветовая схема">
+          <button type="button" class="accent-dot is-active" data-accent-pick="volt" title="Сталь + Volt Lime" aria-label="Стиль Volt Lime">
+            <i style="background:#BAFF29"></i>
+          </button>
+          <button type="button" class="accent-dot" data-accent-pick="ice" title="Карбон + Ice Cyber" aria-label="Стиль Ice Cyber">
+            <i style="background:#38BDF8"></i>
+          </button>
+          <button type="button" class="accent-dot" data-accent-pick="ember" title="Графит + Ember Turbo" aria-label="Стиль Ember Turbo">
+            <i style="background:#FF6B2B"></i>
+          </button>
+        </div>
+
         <a href="https://vk.com/id676177011" class="btn-nav-vk js-vk-link" target="_blank" rel="noopener noreferrer">ВК</a>
-        <button type="button" class="btn btn--coral btn--sm js-max-action">
-          <span class="online-dot" aria-hidden="true"></span>
-          <span>Написать в MAX</span>
+        <button type="button" class="btn btn--accent btn--sm js-max-action">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>MAX</span>
         </button>
         <button class="burger" id="burgerBtn" type="button" aria-label="Меню" aria-expanded="false">
           <span></span><span></span>
@@ -51,113 +69,133 @@
 
     <div class="mobile-menu" id="mobileMenu" hidden>
       <div class="container mobile-menu__inner">
-        <a href="#cases">Живые кейсы (6 проектов)</a>
+        <a href="#live-builder">Живой симулятор вашего сайта</a>
+        <a href="#cases">6 живых кейсов в сети</a>
+        <a href="#compare">Чистый код vs Конструктор</a>
         <a href="#pricing">Тарифы: Базовый / Средний / Ультра</a>
-        <a href="#calculator">Калькулятор стоимости</a>
-        <a href="#process">Как идёт запуск</a>
+        <a href="#calculator">Калькулятор бюджета</a>
         <a href="#brief">Бесплатный пробник 0 ₽</a>
         <a href="#faq">Частые вопросы</a>
         <div class="mobile-menu__btns">
-          <button type="button" class="btn btn--coral btn--full js-max-action">Связаться в MAX</button>
-          <a href="https://vk.com/id676177011" class="btn btn--dark-outline btn--full js-vk-link" target="_blank" rel="noopener noreferrer">Написать ВКонтакте</a>
+          <button type="button" class="btn btn--accent btn--full js-max-action">Написать в MAX</button>
+          <a href="https://vk.com/id676177011" class="btn btn--ghost btn--full js-vk-link" target="_blank" rel="noopener noreferrer">Написать ВКонтакте</a>
         </div>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- HERO: DARK TECH EDITORIAL + INTERACTIVE 3D PHYSICS PASS -->
-    <section class="hero">
-      <div class="hero__grid-bg" aria-hidden="true"></div>
+    <!-- HERO: STEALTH CARBON + INTERACTIVE KINETIC CANVAS + HOLOGRAPHIC 3D PASS -->
+    <section class="hero" id="heroSection">
+      <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero__radial" aria-hidden="true"></div>
+      <div class="hero__scanline" aria-hidden="true"></div>
+
       <div class="container hero__inner">
         <div class="hero__copy">
-          <div class="hero-status">
-            <span class="online-dot" aria-hidden="true"></span>
-            <span class="mono">БЕСПЛАТНЫЙ ЖИВОЙ ПРОБНИК НА ЛЮБОМ ТАРИФЕ · 0 ₽ ДО ОПЛАТЫ</span>
+          <div class="hero-status reveal">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span class="mono">SYSTEM ONLINE · ЖИВОЙ ПРОБНИК 0 ₽ НА ЛЮБОМ ТАРИФЕ</span>
           </div>
 
-          <h1 class="hero__title">
-            Создаём сайты, которые <span class="text-coral">приносят заявки</span>. Без наценок студий.
+          <h1 class="hero__title reveal">
+            Сайты, которые
+            <span class="morph-wrap">
+              <span class="morph-text" id="heroMorphText">приносят заявки</span>
+              <span class="morph-cursor" aria-hidden="true">_</span>
+            </span>
+            <br />без наценок студий.
           </h1>
 
-          <p class="hero__lead">
-            От аккуратной визитки до авторского сайта с живой погодой, 2D-рельефом и генератором PNG-сертификатов. На любом тарифе сначала бесплатно собираем живой пробник — вы проверяете с телефона и платите только если всё устраивает.
+          <p class="hero__lead reveal">
+            От чёткого лендинга за 2 500 ₽ до авторского флагмана с живой погодой, 2D-рельефом и генератором PNG-сертификатов. Сначала бесплатно собираем живой пробник — вы проверяете с телефона и платите, только если результат зашёл.
           </p>
 
-          <div class="hero-price-anchor">
-            <div class="price-anchor__old">от 25 000 ₽ в агентствах</div>
-            <div class="price-anchor__now">
-              <strong>от 2 500 ₽ под ключ</strong>
-              <span>· 0 ₽/мес абонентка · пробник бесплатно</span>
+          <div class="hero-price-anchor reveal">
+            <div class="price-anchor__left">
+              <span class="price-anchor__old mono">от 25 000 ₽ в агентствах</span>
+              <div class="price-anchor__now">
+                <strong>от 2 500 ₽</strong>
+                <span>под ключ · 0 ₽/мес хостинг</span>
+              </div>
             </div>
+            <div class="price-anchor__pill mono">ПРОБНИК 0 ₽</div>
           </div>
 
-          <div class="hero-wheel" aria-live="polite">
-            <span class="hero-wheel__label mono">ВНУТРИ ПРОЕКТОВ:</span>
+          <div class="hero-wheel reveal" aria-live="polite">
+            <span class="hero-wheel__label mono">// ЧТО ВШИТО В ПРОЕКТЫ:</span>
             <div class="hero-wheel__track" id="heroWheel">
-              <button type="button" class="wheel-chip is-active" data-w="0">Админка цен с телефона</button>
+              <button type="button" class="wheel-chip is-active" data-w="0">Админка с телефона</button>
               <button type="button" class="wheel-chip" data-w="1">Калькуляторы и квизы</button>
               <button type="button" class="wheel-chip" data-w="2">Живая погода и API</button>
               <button type="button" class="wheel-chip" data-w="3">Генератор PNG / PDF</button>
-              <button type="button" class="wheel-chip" data-w="4">Дизайн без конструкторов</button>
+              <button type="button" class="wheel-chip" data-w="4">Чистый код · 0.3 сек</button>
             </div>
           </div>
 
-          <div class="hero__cta">
-            <a href="#brief" class="btn btn--coral btn--lg">
-              <span>Получить пробник за 0 ₽</span>
+          <div class="hero__cta reveal">
+            <a href="#live-builder" class="btn btn--accent btn--lg magnetic">
+              <span>Примерить сайт на свой бизнес</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M5 12H19M13 6L19 12L13 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M5 12H19M13 6L19 12L13 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
-            <a href="#cases" class="btn btn--dark-outline btn--lg">Смотреть 6 живых сайтов</a>
+            <a href="#cases" class="btn btn--ghost btn--lg magnetic">Смотреть 6 живых кейсов</a>
           </div>
         </div>
 
-        <!-- INTERACTIVE PHYSICS 3D DIRECT PASS BADGE -->
-        <div class="hero__stage">
+        <!-- INTERACTIVE 3D HOLOGRAPHIC CARBON PASS -->
+        <div class="hero__stage reveal">
           <div class="pass-arena" id="passArena">
-            <svg class="pass-cord-svg" id="passCordSvg" viewBox="0 0 360 460" aria-hidden="true">
-              <path id="cordLeft" d="M 135 0 Q 150 65 155 122" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="3" stroke-linecap="round"/>
-              <path id="cordRight" d="M 225 0 Q 210 65 205 122" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="3" stroke-linecap="round"/>
+            <svg class="pass-cord-svg" id="passCordSvg" viewBox="0 0 360 470" aria-hidden="true">
+              <path id="cordLeft" d="M 135 0 Q 150 65 155 124" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="3" stroke-linecap="round"/>
+              <path id="cordRight" d="M 225 0 Q 210 65 205 124" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="3" stroke-linecap="round"/>
             </svg>
 
             <div class="direct-pass" id="directPass" role="region" aria-label="Интерактивный пропуск SHIFT STUDIO">
-              <div class="direct-pass__slot" aria-hidden="true"></div>
+              <div class="direct-pass__carbon" aria-hidden="true"></div>
+              <div class="direct-pass__holo" id="passHolo" aria-hidden="true"></div>
               <div class="direct-pass__glare" id="passGlare" aria-hidden="true"></div>
+              <div class="direct-pass__slot" aria-hidden="true"></div>
 
               <div class="direct-pass__top">
-                <span class="mono">SHIFT STUDIO</span>
-                <span class="pass-id mono">#0001 · LIVE</span>
+                <span class="mono">SHIFT // STUDIO</span>
+                <span class="pass-id mono">● LIVE #001</span>
               </div>
 
               <div class="direct-pass__title">
                 <small class="mono">DIRECT ACCESS PASS</small>
-                <strong>Сайты под ключ напрямую</strong>
+                <strong>Разработка напрямую</strong>
               </div>
 
               <div class="direct-pass__stats">
                 <div>
-                  <span>Живых кейсов</span>
-                  <strong>6 в сети</strong>
+                  <span>В сети сейчас</span>
+                  <strong>6 кейсов</strong>
                 </div>
                 <div>
                   <span>Абонентка</span>
-                  <strong>0 ₽ / мес</strong>
+                  <strong class="text-accent">0 ₽ / мес</strong>
                 </div>
                 <div>
                   <span>Пробник</span>
-                  <strong>0 ₽ любой тариф</strong>
+                  <strong>0 ₽ любой</strong>
                 </div>
                 <div>
-                  <span>Цена старта</span>
+                  <span>Старт цены</span>
                   <strong>от 2 500 ₽</strong>
                 </div>
               </div>
 
+              <div class="direct-pass__bar">
+                <span class="mono">PAGESPEED</span>
+                <div class="mini-bar"><i style="width:99%"></i></div>
+                <strong class="mono text-accent">99/100</strong>
+              </div>
+
               <div class="direct-pass__foot">
                 <span class="mono">MAX · +7 904 937-44-68</span>
-                <span class="pass-drag-hint">Потяните карту ↕</span>
+                <span class="pass-drag-hint mono">ПОТЯНИ ↕</span>
               </div>
             </div>
 
@@ -167,14 +205,183 @@
       </div>
     </section>
 
-    <!-- 01 · LIVE PORTFOLIO CASES WITH TIER FILTER + IN-MODAL LIVE PREVIEW -->
+    <!-- KINETIC MARQUEE RIBBON -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__group mono">
+          <span>0 ₽/МЕС ХОСТИНГ</span><i>///</i>
+          <span>ЧИСТЫЙ КОД БЕЗ ТИЛЬДЫ</span><i>///</i>
+          <span>БЕСПЛАТНЫЙ ПРОБНИК 0 ₽</span><i>///</i>
+          <span>АДМИНКА ЦЕН С ТЕЛЕФОНА</span><i>///</i>
+          <span>ЗАПУСК ЗА 1–2 ДНЯ</span><i>///</i>
+          <span>6 ЖИВЫХ КЕЙСОВ В СЕТИ</span><i>///</i>
+          <span>ВСЕ ИСХОДНИКИ ВАШИ</span><i>///</i>
+        </div>
+        <div class="marquee__group mono">
+          <span>0 ₽/МЕС ХОСТИНГ</span><i>///</i>
+          <span>ЧИСТЫЙ КОД БЕЗ ТИЛЬДЫ</span><i>///</i>
+          <span>БЕСПЛАТНЫЙ ПРОБНИК 0 ₽</span><i>///</i>
+          <span>АДМИНКА ЦЕН С ТЕЛЕФОНА</span><i>///</i>
+          <span>ЗАПУСК ЗА 1–2 ДНЯ</span><i>///</i>
+          <span>6 ЖИВЫХ КЕЙСОВ В СЕТИ</span><i>///</i>
+          <span>ВСЕ ИСХОДНИКИ ВАШИ</span><i>///</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- 01 · SIGNATURE FEATURE: LIVE INSTANT SITE GENERATOR ("SHIFT LIVE ENGINE") -->
+    <section class="section section--elev" id="live-builder">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker mono">01 · ИНТЕРАКТИВНЫЙ СИМУЛЯТОР · ИЗЮМИНКА SHIFT STUDIO</span>
+          <h2>Приме́рьте будущий сайт на свой бизнес за 10 секунд</h2>
+          <p>Впишите название своей компании, выберите нишу и стиль — справа <strong>прямо сейчас в реальном времени</strong> соберётся живой кликабельный прототип вашего сайта.</p>
+        </div>
+
+        <div class="builder-grid reveal">
+          <!-- LEFT CONTROLS -->
+          <div class="builder-controls spotlight-card">
+            <div class="b-field">
+              <label for="simBizName" class="mono">01 / НАЗВАНИЕ КОМПАНИИ ИЛИ ГОРОД</label>
+              <input type="text" id="simBizName" value="Автосервис TURBO · Тюмень" maxlength="40" placeholder="Например: Кухни Урал · Пермь" />
+            </div>
+
+            <div class="b-field">
+              <span class="b-label mono">02 / ВАША НИША</span>
+              <div class="b-chips" id="simNiches">
+                <button type="button" class="b-chip is-active" data-niche="auto">Автосервис</button>
+                <button type="button" class="b-chip" data-niche="mebel">Кухни / Мебель</button>
+                <button type="button" class="b-chip" data-niche="repair">Ремонт / Стройка</button>
+                <button type="button" class="b-chip" data-niche="tour">Прокат / Туризм</button>
+                <button type="button" class="b-chip" data-niche="shop">Магазин / Каталог</button>
+                <button type="button" class="b-chip" data-niche="services">Выездные услуги</button>
+              </div>
+            </div>
+
+            <div class="b-field">
+              <span class="b-label mono">03 / ХАРАКТЕР И ПАЛИТРА</span>
+              <div class="b-themes" id="simThemes">
+                <button type="button" class="b-theme-btn is-active" data-simtheme="volt">
+                  <i style="background:#BAFF29"></i><span>Сталь + Volt</span>
+                </button>
+                <button type="button" class="b-theme-btn" data-simtheme="ice">
+                  <i style="background:#38BDF8"></i><span>Карбон + Ice</span>
+                </button>
+                <button type="button" class="b-theme-btn" data-simtheme="ember">
+                  <i style="background:#FF6B2B"></i><span>Графит + Turbo</span>
+                </button>
+                <button type="button" class="b-theme-btn" data-simtheme="emerald">
+                  <i style="background:#10B981"></i><span>Тёмный Изумруд</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="b-field">
+              <span class="b-label mono">04 / ВКЛЮЧИТЬ МОДУЛИ ВНУТРИ ПРЕВЬЮ</span>
+              <div class="b-toggles">
+                <label class="b-toggle">
+                  <input type="checkbox" id="simModCalc" checked />
+                  <span>Живой расчёт цены</span>
+                </label>
+                <label class="b-toggle">
+                  <input type="checkbox" id="simModBadge" checked />
+                  <span>Живой статус / API</span>
+                </label>
+                <label class="b-toggle">
+                  <input type="checkbox" id="simModAdmin" checked />
+                  <span>Админка цен ПИН</span>
+                </label>
+                <label class="b-toggle">
+                  <input type="checkbox" id="simModMax" checked />
+                  <span>Заявка сразу в MAX</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="builder-cta">
+              <button type="button" class="btn btn--accent btn--full magnetic" id="simOrderBtn">
+                Собрать такой полный пробник за 0 ₽ →
+              </button>
+              <span class="builder-cta__hint mono">Скопирует вашу сборку и откроет чат в MAX</span>
+            </div>
+          </div>
+
+          <!-- RIGHT LIVE INTERACTIVE DEVICE STAGE -->
+          <div class="builder-stage">
+            <div class="sim-device-bar">
+              <div class="sim-url mono">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span id="simDomainText">https://turbo-tyumen.ru</span>
+              </div>
+              <div class="sim-device-switch" role="group" aria-label="Вид предпросмотра">
+                <button type="button" class="sim-vp-btn is-active" data-simvp="desktop">ПК</button>
+                <button type="button" class="sim-vp-btn" data-simvp="mobile">Телефон</button>
+              </div>
+            </div>
+
+            <div class="sim-viewport-wrap" id="simViewportWrap">
+              <div class="sim-site" id="simSite" data-simtheme="volt">
+                <!-- Live header inside simulated site -->
+                <div class="sim-site__nav">
+                  <strong class="sim-site__logo" id="simLogoOut">АВТОСЕРВИС TURBO</strong>
+                  <span class="sim-site__live-pill mono" id="simLivePill">● Свободный бокс сегодня</span>
+                </div>
+
+                <!-- Hero inside simulated site -->
+                <div class="sim-site__hero">
+                  <span class="sim-site__kicker mono" id="simKickerOut">ЧЕСТНЫЙ СЕРВИС · ГАРАНТИЯ 12 МЕС</span>
+                  <h3 id="simHeadlineOut">Обслуживание и ремонт авто с точной ценой до заезда в бокс</h3>
+                  <p id="simSubOut">Выберите задачу ниже — покажем цену сразу, без скрытых накруток на месте.</p>
+                </div>
+
+                <!-- Interactive mini calculator inside simulated site -->
+                <div class="sim-site__calc" id="simCalcBlock">
+                  <div class="sim-calc-head">
+                    <span class="mono">ОНЛАЙН-РАСЧЁТ</span>
+                    <strong id="simCalcPriceOut">4 200 ₽</strong>
+                  </div>
+                  <div class="sim-calc-opts" id="simCalcOpts"></div>
+                  <div class="sim-calc-slider-row">
+                    <span id="simRangeLabel">Срочность / объём</span>
+                    <input type="range" id="simRangeInput" min="1" max="3" value="1" />
+                    <strong class="mono" id="simRangeVal">Стандарт</strong>
+                  </div>
+                </div>
+
+                <!-- Action row inside simulated site -->
+                <div class="sim-site__actions">
+                  <button type="button" class="sim-action-primary" id="simTestLeadBtn">
+                    Отправить расчёт в MAX →
+                  </button>
+                  <button type="button" class="sim-action-admin mono" id="simTestAdminBtn">
+                    ⚙ ПИН
+                  </button>
+                </div>
+
+                <!-- Live feedback bar inside simulated site -->
+                <div class="sim-site__toast mono" id="simInnerToast" hidden></div>
+
+                <!-- Live telemetry footer -->
+                <div class="sim-site__meta mono">
+                  <span>⚡ Загрузка 0.3s</span>
+                  <span>🔒 HTTPS 0 ₽/мес</span>
+                  <span>📱 100% мобильный</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · LIVE PORTFOLIO CASES WITH TIER FILTER + IN-MODAL LIVE PREVIEW -->
     <section class="section section--dark" id="cases">
       <div class="container">
-        <div class="section-bar">
+        <div class="section-bar reveal">
           <div>
-            <span class="kicker mono">01 · ЖИВЫЕ КЕЙСЫ В СЕТИ</span>
+            <span class="kicker mono">02 · ЖИВЫЕ КЕЙСЫ В СЕТИ</span>
             <h2>6 реальных сайтов — от базового до ультра</h2>
-            <p>На каждом проекте указан его класс и честная вилка цены. Нажмите <strong>«Открыть LIVE»</strong>, чтобы потыкать сайт прямо здесь в рамке ПК или телефона.</p>
+            <p>На каждом проекте указан его класс и честная вилка цены. Нажмите <strong>«Открыть LIVE»</strong>, чтобы потыкать готовый сайт прямо здесь в рамке ПК или телефона.</p>
           </div>
 
           <div class="tier-filter" id="caseFilter" role="tablist" aria-label="Фильтр проектов по тарифу">
@@ -189,20 +396,80 @@
       </div>
     </section>
 
-    <!-- 02 · TRANSPARENT 3-TIER PRICING WITH BENCHMARK EXAMPLES -->
-    <section class="section section--light" id="pricing">
+    <!-- 03 · SIGNATURE FEATURE #2: INTERACTIVE BEFORE / AFTER LASER COMPARATOR -->
+    <section class="section section--elev" id="compare">
       <div class="container">
-        <div class="section-head section-head--center">
-          <span class="kicker kicker--coral mono">02 · ЧЕСТНЫЕ ТАРИФЫ БЕЗ ПЕРЕПЛАТ</span>
-          <h2>Три чётких уровня — бесплатный пробник на любом из них</h2>
-          <p>Сравните эталонные живые примеры каждого класса прямо внутри карточки: <strong>Дезинфекция → «Хамелеон» → Снегоходы Губаха</strong>.</p>
+        <div class="section-head section-head--center reveal">
+          <span class="kicker mono">03 · ПОЧЕМУ БЕЗ ТИЛЬДЫ И КОНСТРУКТОРОВ</span>
+          <h2>Потяните ползунок и сравните вживую</h2>
+          <p>Почему бизнес всё чаще уходит с конструкторов за 12 000 ₽/год на быстрый сайт на чистом коде за 0 ₽/мес.</p>
+        </div>
+
+        <div class="compare-shell reveal" id="compareShell">
+          <!-- RIGHT / UNDER LAYER: SHIFT STUDIO (PURE CODE) -->
+          <div class="compare-layer compare-layer--after">
+            <div class="compare-side-head">
+              <span class="compare-badge compare-badge--good mono">SHIFT STUDIO · ЧИСТЫЙ КОД</span>
+              <div class="speed-gauge speed-gauge--good">
+                <svg viewBox="0 0 64 64" width="60" height="60" aria-hidden="true">
+                  <circle cx="32" cy="32" r="26" class="gauge-bg"></circle>
+                  <circle cx="32" cy="32" r="26" class="gauge-fill gauge-fill--good"></circle>
+                </svg>
+                <strong class="mono">99</strong>
+              </div>
+            </div>
+            <h3>Ваш собственный актив · 0 ₽/мес</h3>
+            <ul class="compare-list compare-list--good">
+              <li><strong>0 ₽/мес за хостинг и калькулятор</strong> — только продление своего домена .ru (~250 ₽/год)</li>
+              <li><strong>Мгновенное открытие за 0.3 сек</strong> — клиенты из 2ГИС и рекламы не закрывают вкладку</li>
+              <li><strong>Уникальный дизайн и интерактивы</strong> — живая погода, 2D-рельеф, PNG-сертификаты, ПИН-админка</li>
+              <li><strong>100% ваши исходники</strong> — отдаём весь архив, никакой привязки к платформе или студии</li>
+            </ul>
+          </div>
+
+          <!-- LEFT / OVER LAYER: TYPICAL BUILDER / TILDA -->
+          <div class="compare-layer compare-layer--before" id="compareBefore">
+            <div class="compare-side-head">
+              <span class="compare-badge compare-badge--bad mono">ТИПИЧНЫЙ КОНСТРУКТОР / ТИЛЬДА</span>
+              <div class="speed-gauge speed-gauge--bad">
+                <svg viewBox="0 0 64 64" width="60" height="60" aria-hidden="true">
+                  <circle cx="32" cy="32" r="26" class="gauge-bg"></circle>
+                  <circle cx="32" cy="32" r="26" class="gauge-fill gauge-fill--bad"></circle>
+                </svg>
+                <strong class="mono">43</strong>
+              </div>
+            </div>
+            <h3>Вечная аренда · до 12 000 ₽/год</h3>
+            <ul class="compare-list compare-list--bad">
+              <li><strong>Платите каждый год за тариф</strong> — перестали платить, сайт и заявки просто выключились</li>
+              <li><strong>Тяжёлые скрипты (3–5 сек загрузки)</strong> — половина мобильного трафика уходит к конкурентам</li>
+              <li><strong>Отдельная оплата за виджеты</strong> — квиз, калькулятор и CRM часто стоят сверху ещё 1 500 ₽/мес</li>
+              <li><strong>Типовой шаблон как у всех</strong> — сайт невозможно перенести целиком без потери функций</li>
+            </ul>
+          </div>
+
+          <!-- DRAGGABLE LASER HANDLE -->
+          <div class="compare-handle" id="compareHandle" style="left: 50%;" role="slider" aria-label="Сравнение конструктора и чистого кода" aria-valuemin="8" aria-valuemax="92" aria-valuenow="50" tabindex="0">
+            <span class="compare-knob mono">⇄</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · TRANSPARENT 3-TIER PRICING WITH BENCHMARK EXAMPLES -->
+    <section class="section section--dark" id="pricing">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <span class="kicker mono">04 · ЧЕСТНЫЕ ТАРИФЫ БЕЗ ПЕРЕПЛАТ</span>
+          <h2>Три чётких класса — бесплатный пробник на любом из них</h2>
+          <p>Сравните эталонные живые примеры каждого уровня прямо в карточке: <strong>Дезинфекция → «Хамелеон» → Снегоходы Губаха</strong>.</p>
         </div>
 
         <div class="pricing-grid">
           <!-- TIER 1: BASE -->
-          <article class="plan-card">
+          <article class="plan-card spotlight-card reveal">
             <div class="plan-card__head">
-              <span class="plan-badge">Базовый класс</span>
+              <span class="plan-badge mono">БАЗОВЫЙ КЛАСС</span>
               <h3>Быстрый старт</h3>
               <p>Для мастеров, секций и срочных услуг — чтобы клиенты из 2ГИС и Яндекса сразу видели прайс и оставляли заявку.</p>
             </div>
@@ -219,7 +486,7 @@
             </ul>
 
             <div class="tier-benchmark">
-              <span class="tier-benchmark__label mono">ЭТАЛОННЫЙ ПРИМЕР КЛАССА:</span>
+              <span class="tier-benchmark__label mono">ЭТАЛОН КЛАССА:</span>
               <button type="button" class="tier-benchmark__btn" data-open-live="travla">
                 <strong>Дезинфекция 74</strong>
                 <span>Открыть LIVE →</span>
@@ -227,15 +494,16 @@
               <button type="button" class="mini-case-link" data-open-live="gladiator">+ Самбо «Гладиатор»</button>
             </div>
 
-            <button type="button" class="btn btn--light-outline btn--full js-pick-tier" data-tier="base">
+            <button type="button" class="btn btn--ghost btn--full js-pick-tier" data-tier="base">
               Запросить пробник за 0 ₽
             </button>
           </article>
 
-          <!-- TIER 2: MIDDLE / OPTIMAL (INCLUDES EVERYTHING FROM USER'S SCREENSHOT!) -->
-          <article class="plan-card plan-card--popular">
+          <!-- TIER 2: MIDDLE / OPTIMAL -->
+          <article class="plan-card plan-card--popular spotlight-card reveal">
+            <div class="plan-card__beam" aria-hidden="true"></div>
             <div class="plan-card__head">
-              <span class="plan-badge plan-badge--popular">Выбор клиентов · Средний класс</span>
+              <span class="plan-badge plan-badge--accent mono">ВЫБОР КЛИЕНТОВ · СРЕДНИЙ КЛАСС</span>
               <h3>Всё для продаж и удобства</h3>
               <p>Включает <strong>полный набор рабочих инструментов</strong>: калькулятор/квиз, админку с телефона, смену палитр и свой домен.</p>
             </div>
@@ -251,8 +519,8 @@
               <li>Подключение вашего домена .ru под ключ</li>
             </ul>
 
-            <div class="tier-benchmark tier-benchmark--coral">
-              <span class="tier-benchmark__label mono">ЭТАЛОННЫЙ ПРИМЕР КЛАССА:</span>
+            <div class="tier-benchmark tier-benchmark--accent">
+              <span class="tier-benchmark__label mono">ЭТАЛОН КЛАССА:</span>
               <button type="button" class="tier-benchmark__btn" data-open-live="hameleon">
                 <strong>Кухни «Хамелеон»</strong>
                 <span>Открыть LIVE →</span>
@@ -263,47 +531,48 @@
               </div>
             </div>
 
-            <button type="button" class="btn btn--coral btn--full js-pick-tier" data-tier="opt">
+            <button type="button" class="btn btn--accent btn--full magnetic js-pick-tier" data-tier="opt">
               Запросить пробник за 0 ₽ →
             </button>
           </article>
 
-          <!-- TIER 3: ULTRA / PREMIUM (EXCLUSIVE SIGNATURE FEATURES!) -->
-          <article class="plan-card plan-card--premium">
+          <!-- TIER 3: ULTRA / PREMIUM -->
+          <article class="plan-card plan-card--ultra spotlight-card reveal">
+            <div class="plan-card__beam plan-card__beam--ice" aria-hidden="true"></div>
             <div class="plan-card__head">
-              <span class="plan-badge plan-badge--gold">Ультра · Премиум класс</span>
-              <h3>Авторский флагман с «изюминкой»</h3>
-              <p>Эксклюзивные живые механики, <strong>которых нет в Базовом и Среднем</strong> — клиент запоминает ваш сайт с первой секунды.</p>
+              <span class="plan-badge plan-badge--ice mono">УЛЬТРА · ФЛАГМАН</span>
+              <h3>Авторский сайт с «изюминкой»</h3>
+              <p>Эксклюзивные живые механики, <strong>которых нет в Базовом и Среднем</strong> — клиент запоминает ваш бренд с первой секунды.</p>
             </div>
             <div class="plan-price">
               <strong>8 500 – 12 000 ₽</strong>
               <span>бесплатный пробник 0 ₽ · в студиях от 50 000 ₽</span>
             </div>
-            <ul class="plan-list">
+            <ul class="plan-list plan-list--ice">
               <li><strong>Живые данные в реальном времени (API):</strong> погода в вашем городе прямо в шапке с автоподбором советов</li>
-              <li><strong>Авторская графика и сцены:</strong> интерактивный 2D-профиль высот/маршрута с ползунком, 3D-физика или живой снегопад</li>
-              <li><strong>Генератор именных PNG-сертификатов / PDF-планов</strong> прямо на сайте (клиент скачивает готовую картинку в 1 клик!)</li>
+              <li><strong>Авторская графика и сцены:</strong> интерактивный 2D-профиль высот с ползунком, 3D-физика или живые частицы</li>
+              <li><strong>Генератор именных PNG-сертификатов / PDF-планов</strong> прямо на сайте (скачивание картинки в 1 клик)</li>
               <li>Всё из Среднего класса (админка, калькулятор, палитры, домен .ru)</li>
               <li><strong>Эксклюзивная поддержка:</strong> 30 дней бесплатных правок и докруток после запуска</li>
             </ul>
 
-            <div class="tier-benchmark tier-benchmark--gold">
-              <span class="tier-benchmark__label mono">ЭТАЛОННЫЙ ПРИМЕР КЛАССА:</span>
+            <div class="tier-benchmark tier-benchmark--ice">
+              <span class="tier-benchmark__label mono">ЭТАЛОН КЛАССА:</span>
               <button type="button" class="tier-benchmark__btn" data-open-live="gubaha">
                 <strong>Снегоходы Губаха · ЭСКАРП</strong>
                 <span>Открыть LIVE →</span>
               </button>
             </div>
 
-            <button type="button" class="btn btn--gold btn--full js-pick-tier" data-tier="prem">
+            <button type="button" class="btn btn--ice btn--full magnetic js-pick-tier" data-tier="prem">
               Запросить Ультра-пробник за 0 ₽
             </button>
           </article>
         </div>
 
         <!-- INCLUDED IN EVERY TIER -->
-        <div class="included-strip">
-          <div class="included-strip__title">На любом тарифе (даже за 2 500 ₽):</div>
+        <div class="included-strip reveal">
+          <div class="included-strip__title mono">НА ЛЮБОМ ТАРИФЕ (ДАЖЕ ЗА 2 500 ₽):</div>
           <div class="included-strip__items">
             <span>✓ Бесплатный живой пробник до оплаты</span>
             <span>✓ 0 ₽/мес за хостинг (HTTPS)</span>
@@ -315,19 +584,19 @@
       </div>
     </section>
 
-    <!-- 03 · INTERACTIVE 2-COLUMN SCOPE & BUDGET CALCULATOR -->
-    <section class="section section--stone" id="calculator">
+    <!-- 05 · INTERACTIVE 2-COLUMN SCOPE & BUDGET CALCULATOR -->
+    <section class="section section--elev" id="calculator">
       <div class="container">
-        <div class="section-head">
-          <span class="kicker kicker--coral mono">03 · ИНТЕРАКТИВНЫЙ КОНФИГУРАТОР</span>
-          <h2>Соберите свой сайт и сразу увидите бюджет и живой пример</h2>
-          <p>Честные цены без накруток. Бесплатный пробник сделаем для любой сборки — просто отметьте, что нужно именно вашему бизнесу.</p>
+        <div class="section-head reveal">
+          <span class="kicker mono">05 · ИНТЕРАКТИВНЫЙ КОНФИГУРАТОР</span>
+          <h2>Соберите свой сайт — цена пересчитается плавно в реальном времени</h2>
+          <p>Честные цены без накруток. Бесплатный пробник сделаем для любой сборки — просто отметьте нужные модули.</p>
         </div>
 
-        <div class="calc-grid">
-          <div class="calc-panel">
+        <div class="calc-grid reveal">
+          <div class="calc-panel spotlight-card">
             <div class="calc-group">
-              <span class="calc-group__label">1. Какой формат сайта вам нужен?</span>
+              <span class="calc-group__label mono">01 / ФОРМАТ САЙТА</span>
               <div class="calc-types" id="calcTypes">
                 <button type="button" class="calc-type-btn" data-ctype="landing">
                   <strong>Сайт услуг / визитка</strong>
@@ -349,7 +618,7 @@
             </div>
 
             <div class="calc-group">
-              <span class="calc-group__label">2. Отметьте нужные возможности</span>
+              <span class="calc-group__label mono">02 / МОДУЛИ И ВОЗМОЖНОСТИ</span>
               <div class="calc-checks" id="calcChecks">
                 <label class="opt-row">
                   <input type="checkbox" data-opt="admin" data-add="800" data-label="Управление ценами с телефона (ПИН)" checked />
@@ -357,7 +626,7 @@
                     <strong>Управление ценами с телефона</strong>
                     <small>Меняйте цены, товары и контакты сами за минуту без программиста</small>
                   </span>
-                  <em>+800 ₽</em>
+                  <em class="mono">+800 ₽</em>
                 </label>
 
                 <label class="opt-row">
@@ -366,7 +635,7 @@
                     <strong>Калькулятор стоимости или квиз-тест</strong>
                     <small>Клиент сам выбирает параметры и оставляет уже тёплую заявку</small>
                   </span>
-                  <em>+1 000 ₽</em>
+                  <em class="mono">+1 000 ₽</em>
                 </label>
 
                 <label class="opt-row">
@@ -375,7 +644,7 @@
                     <strong>Переключатель тем или палитр</strong>
                     <small>Как «Эффект Хамелеона» или мягкий ночной режим для глаз</small>
                   </span>
-                  <em>+700 ₽</em>
+                  <em class="mono">+700 ₽</em>
                 </label>
 
                 <label class="opt-row">
@@ -384,7 +653,7 @@
                     <strong>Подключение своего домена .ru под ключ</strong>
                     <small>Оформляется на вас (~200–300 ₽/год), я всё настрою сам</small>
                   </span>
-                  <em>+500 ₽</em>
+                  <em class="mono">+500 ₽</em>
                 </label>
 
                 <label class="opt-row opt-row--ultra">
@@ -393,14 +662,14 @@
                     <strong>★ Изюминка Ультра-класса (нет в других тарифах)</strong>
                     <small>Живая погода / API, 2D-профиль или 3D-физика, генератор PNG-сертификатов / PDF + 30 дней бесплатных правок</small>
                   </span>
-                  <em>+3 000 ₽</em>
+                  <em class="mono">+3 000 ₽</em>
                 </label>
               </div>
             </div>
           </div>
 
-          <!-- STICKY RECOMMENDATION BOARD WITH LIVE BENCHMARK PREVIEW -->
-          <aside class="calc-summary">
+          <!-- STICKY RECOMMENDATION BOARD WITH ANIMATED ODOMETER PRICE -->
+          <aside class="calc-summary spotlight-card">
             <div class="calc-summary__badge mono" id="recTierBadge">КЛАСС: СРЕДНИЙ (5–7.5к)</div>
             <div class="calc-summary__price" id="recPrice">6 500 ₽</div>
             <p class="calc-summary__sub" id="recSub">Бесплатный живой пробник за 0 ₽ · оплата только после просмотра</p>
@@ -408,10 +677,10 @@
             <div class="calc-meter">
               <div class="calc-meter__top">
                 <span>Уровень проекта</span>
-                <strong id="recLevelText">Средний · 2 дня</strong>
+                <strong class="mono" id="recLevelText">Средний · 2 дня</strong>
               </div>
               <div class="calc-meter__bar">
-                <div class="calc-meter__fill" id="recMeterFill" style="width: 65%"></div>
+                <div class="calc-meter__fill" id="recMeterFill" style="width: 66%"></div>
               </div>
             </div>
 
@@ -429,10 +698,10 @@
             </div>
 
             <div class="calc-summary__actions">
-              <button type="button" class="btn btn--coral btn--full btn--lg" id="copyCalcBtn">
+              <button type="button" class="btn btn--accent btn--full btn--lg magnetic" id="copyCalcBtn">
                 Запросить бесплатный пробник в MAX
               </button>
-              <a href="https://vk.com/id676177011" class="btn btn--dark-outline btn--full js-vk-link" target="_blank" rel="noopener noreferrer">
+              <a href="https://vk.com/id676177011" class="btn btn--ghost btn--full js-vk-link" target="_blank" rel="noopener noreferrer">
                 Обсудить расчёт ВКонтакте
               </a>
             </div>
@@ -441,69 +710,70 @@
       </div>
     </section>
 
-    <!-- 04 · BENTO TRUST + 4-STEP PROCESS -->
-    <section class="section section--light" id="process">
+    <!-- 06 · BENTO TRUST + 4-STEP ROADMAP -->
+    <section class="section section--dark" id="process">
       <div class="container">
-        <div class="section-head">
-          <span class="kicker kicker--coral mono">04 · ПОДХОД И ПРОЦЕСС</span>
-          <h2>Работаем спокойно, прозрачно и без риска для вас</h2>
-          <p>Не нужно разбираться в коде, хостингах и ТЗ на 20 страниц — мы берём всю техническую часть на себя.</p>
+        <div class="section-head reveal">
+          <span class="kicker mono">06 · ПОДХОД И ПРОЦЕСС</span>
+          <h2>Работаем чётко, прозрачно и без риска для вас</h2>
+          <p>Не нужно разбираться в коде, хостингах и ТЗ на 20 страниц — всю техническую часть берём на себя.</p>
         </div>
 
         <div class="bento-trust">
-          <div class="bento-item bento-item--dark">
+          <div class="bento-item bento-item--accent spotlight-card reveal">
             <span class="mono">0 ₽ / МЕС</span>
             <strong>Никакой абонентки</strong>
-            <p>Сайты собираются на чистом коде без платных тарифов конструкторов и сторонних платных виджетов.</p>
+            <p>Чистый код без платных тарифов конструкторов и сторонних платных виджетов.</p>
           </div>
-          <div class="bento-item">
-            <span class="mono">ДЛЯ ЛЮБОГО ТАРИФА</span>
-            <strong>Живой пробник за 0 ₽</strong>
-            <p>Хоть за 2 500 ₽, хоть за 10 000 ₽ — сначала вы смотрите живой сайт на своём телефоне, и только потом решаете.</p>
+          <div class="bento-item spotlight-card reveal">
+            <span class="mono">ЛЮБОЙ ТАРИФ</span>
+            <strong>Живой пробник 0 ₽</strong>
+            <p>Хоть за 2 500 ₽, хоть за 10 000 ₽ — сначала смотрите живой сайт с телефона, потом решаете.</p>
           </div>
-          <div class="bento-item">
+          <div class="bento-item spotlight-card reveal">
             <span class="mono">100% ВАШ</span>
             <strong>Полная независимость</strong>
-            <p>Домен оформляется на вас, отдаём весь архив исходников — сайт навсегда остаётся вашим без привязки к студии.</p>
+            <p>Домен оформляется на вас, отдаём весь архив исходников — никакой привязки к студии.</p>
           </div>
-          <div class="bento-item">
+          <div class="bento-item spotlight-card reveal">
             <span class="mono">НАПРЯМУЮ</span>
             <strong>Без наценок агентств</strong>
-            <p>Вы общаетесь напрямую с разработчиком в MAX или ВК — правки вносятся за минуты, а цена в 3–5 раз ниже студий.</p>
+            <p>Общаетесь напрямую с разработчиком в MAX или ВК — правки за минуты, цена в 3–5 раз ниже.</p>
           </div>
         </div>
 
-        <div class="roadmap-box">
+        <div class="roadmap-box spotlight-card reveal">
           <div class="roadmap-steps">
             <div class="road-step">
               <span class="mono">ШАГ 01</span>
               <h3>Минимум вводных</h3>
-              <p>Скидываете ссылку на группу ВК, 2ГИС или прайс — всё остальное соберём и сформулируем сами.</p>
+              <p>Скидываете ссылку на группу ВК, 2ГИС или прайс — всё остальное сформулируем сами.</p>
             </div>
             <div class="road-step">
               <span class="mono">ШАГ 02</span>
               <h3>Бесплатный пробник</h3>
-              <p>За 1–2 дня собираем живую тестовую ссылку под ваш бизнес, чтобы вы спокойно оценили с телефона.</p>
+              <p>За 1–2 дня собираем живую тестовую ссылку под ваш бизнес для проверки с телефона.</p>
             </div>
             <div class="road-step">
               <span class="mono">ШАГ 03</span>
               <h3>Правки под вас</h3>
-              <p>Подставляем ваши реальные фото, контакты, цены и настраиваем отправку заявок в MAX, ВК или Telegram.</p>
+              <p>Подставляем ваши реальные фото, контакты, цены и подключаем заявки в MAX, ВК или Telegram.</p>
             </div>
             <div class="road-step">
               <span class="mono">ШАГ 04</span>
               <h3>Запуск и передача</h3>
-              <p>Подключаем домен .ru, передаём архив файлов и показываем, как менять цены с телефона за минуту.</p>
+              <p>Подключаем домен .ru, передаём архив файлов и показываем, как менять цены за минуту.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 05 · COUPON TICKET + INTERACTIVE BRIEF TERMINAL -->
-    <section class="section section--dark" id="brief">
+    <!-- 07 · COUPON TICKET + INTERACTIVE BRIEF TERMINAL -->
+    <section class="section section--elev" id="brief">
       <div class="container">
-        <div class="coupon-banner" id="couponBanner" role="button" tabindex="0" title="Нажмите, чтобы скопировать запрос на бесплатный пробник">
+        <div class="coupon-banner reveal" id="couponBanner" role="button" tabindex="0" title="Нажмите, чтобы скопировать запрос на бесплатный пробник">
+          <div class="coupon-banner__shine" aria-hidden="true"></div>
           <div class="coupon-banner__left">
             <span class="coupon-tag mono">ДЕЙСТВУЕТ НА ЛЮБОЙ ТАРИФ · SHIFT-FREE</span>
             <h3>Бесплатный живой пробник под ваш бизнес — 0 ₽</h3>
@@ -515,20 +785,20 @@
           </div>
         </div>
 
-        <div class="terminal-wrap">
+        <div class="terminal-wrap reveal">
           <div class="terminal-copy">
-            <span class="kicker mono">05 · БЫСТРЫЙ БРИФ-ТЕРМИНАЛ</span>
+            <span class="kicker mono">07 · БЫСТРЫЙ БРИФ-ТЕРМИНАЛ</span>
             <h2>Сформируйте заявку за 15 секунд</h2>
-            <p>Выберите вашу нишу, впишите название или город — консоль соберёт короткое аккуратное сообщение для старта бесплатного пробника.</p>
+            <p>Выберите нишу, впишите название или город — консоль соберёт короткое сообщение для старта бесплатного пробника.</p>
 
             <div class="contact-cards">
-              <button type="button" class="contact-card js-max-action">
-                <span class="contact-card__badge">MAX · Основной</span>
+              <button type="button" class="contact-card spotlight-card js-max-action">
+                <span class="contact-card__badge mono">MAX · ОСНОВНОЙ</span>
                 <strong>+7 904 937-44-68</strong>
                 <small>Нажмите — откроем MAX и скопируем номер</small>
               </button>
-              <a href="https://vk.com/id676177011" class="contact-card js-vk-link" target="_blank" rel="noopener noreferrer">
-                <span class="contact-card__badge contact-card__badge--vk">ВКонтакте</span>
+              <a href="https://vk.com/id676177011" class="contact-card spotlight-card js-vk-link" target="_blank" rel="noopener noreferrer">
+                <span class="contact-card__badge contact-card__badge--vk mono">ВКОНТАКТЕ</span>
                 <strong>vk.com/id676177011</strong>
                 <small>Быстрый ответ в личных сообщениях</small>
               </a>
@@ -539,7 +809,7 @@
             <div class="terminal-head">
               <span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span>
               <span class="mono">shift-studio ~ brief-generator</span>
-              <span class="mono t-ready">ONLINE</span>
+              <span class="mono t-ready">● ONLINE</span>
             </div>
             <div class="terminal-body">
               <div class="t-prompt mono">&gt; Выберите вашу нишу:</div>
@@ -559,8 +829,8 @@
               <pre class="t-output mono" id="briefOutput"></pre>
 
               <div class="t-actions">
-                <button type="button" class="btn btn--coral" id="sendBriefMax">Скопировать бриф и открыть MAX</button>
-                <a href="https://vk.com/id676177011" class="btn btn--dark-outline js-vk-link" id="sendBriefVk" target="_blank" rel="noopener noreferrer">Отправить в ВК</a>
+                <button type="button" class="btn btn--accent magnetic" id="sendBriefMax">Скопировать бриф и открыть MAX</button>
+                <a href="https://vk.com/id676177011" class="btn btn--ghost js-vk-link" id="sendBriefVk" target="_blank" rel="noopener noreferrer">Отправить в ВК</a>
               </div>
             </div>
           </div>
@@ -568,16 +838,16 @@
       </div>
     </section>
 
-    <!-- 06 · 2-COLUMN FAQ -->
-    <section class="section section--light" id="faq">
+    <!-- 08 · 2-COLUMN FAQ -->
+    <section class="section section--dark" id="faq">
       <div class="container">
-        <div class="section-head section-head--center">
-          <span class="kicker kicker--coral mono">06 · ЧЕСТНЫЕ ОТВЕТЫ</span>
+        <div class="section-head section-head--center reveal">
+          <span class="kicker mono">08 · ЧЕСТНЫЕ ОТВЕТЫ</span>
           <h2>Частые вопросы перед запуском сайта</h2>
           <p>Отвечаем на всё то, что обычно спрашивают собственники бизнеса перед оплатой.</p>
         </div>
 
-        <div class="faq-grid">
+        <div class="faq-grid reveal">
           <details class="faq-item" open>
             <summary>Нужно ли платить каждый месяц за хостинг и калькулятор?</summary>
             <p>Нет. Сайт написан на чистом коде (не Тильда и не конструктор), а калькулятор или квиз встроены прямо внутрь — это не платные сторонние виджеты. Хостинг с HTTPS работает за 0 ₽/мес, единственная регулярная трата — продление вашего домена .ru (~200–300 ₽ в год), если он нужен.</p>
@@ -595,7 +865,7 @@
 
           <details class="faq-item">
             <summary>Чем Ультра-класс реально отличается от Среднего?</summary>
-            <p>В Среднем уже есть всё нужное для продаж (калькулятор, админка с телефона, смена палитр, домен .ru — как у «Хамелеона»). А Ультра даёт эксклюзив, которого нет у конкурентов: живые данные через API (например, погода в городе), 2D/3D-интерактивы (профиль высот, физика), генераторы именных PNG-сертификатов / PDF и 30 дней бесплатных доработок (как на сайте снегоходов в Губахе).</p>
+            <p>В Среднем уже есть всё нужное для продаж (калькулятор, админка с телефона, смена палитр, домен .ru — как у «Хамелеона»). А Ультра даёт эксклюзив, которого нет у конкурентов: живые данные через API (погода в городе), 2D/3D-интерактивы (профиль высот, физика), генераторы именных PNG-сертификатов / PDF и 30 дней бесплатных доработок (как на сайте снегоходов в Губахе).</p>
           </details>
 
           <details class="faq-item">
@@ -617,9 +887,10 @@
     <div class="container footer__inner">
       <div>
         <strong class="footer-brand">SHIFT STUDIO</strong>
-        <p>Прямая разработка сайтов, квизов и каталогов для локального бизнеса по всей России. Без абонентки и наценок агентств.</p>
+        <p>Прямая разработка сайтов, квизов и каталогов на чистом коде по всей России. Без абонентки и наценок агентств.</p>
       </div>
       <div class="footer__links">
+        <a href="#live-builder">Симулятор</a>
         <a href="#cases">Кейсы</a>
         <a href="#pricing">Тарифы</a>
         <a href="#calculator">Калькулятор</a>
@@ -635,9 +906,9 @@
     <div class="live-modal__shell">
       <div class="live-modal__bar">
         <div class="live-modal__info">
-          <span class="live-pill mono">LIVE</span>
+          <span class="live-pill mono">● LIVE</span>
           <strong id="liveModalTitle">Проект</strong>
-          <span class="live-tier-tag" id="liveModalTier">Ультра · 8.5–12к</span>
+          <span class="live-tier-tag mono" id="liveModalTier">Ультра · 8.5–12к</span>
         </div>
 
         <div class="viewport-switch" role="group" aria-label="Размер экрана">
@@ -646,8 +917,8 @@
         </div>
 
         <div class="live-modal__right">
-          <a href="#" class="btn btn--dark-outline btn--sm" id="liveExternalLink" target="_blank" rel="noopener noreferrer">Открыть отдельно ↗</a>
-          <button type="button" class="btn btn--coral btn--sm" id="liveWantSimilar">Хочу похожий →</button>
+          <a href="#" class="btn btn--ghost btn--sm" id="liveExternalLink" target="_blank" rel="noopener noreferrer">Открыть отдельно ↗</a>
+          <button type="button" class="btn btn--accent btn--sm" id="liveWantSimilar">Хочу похожий →</button>
           <button type="button" class="live-close" id="liveCloseBtn" aria-label="Закрыть">×</button>
         </div>
       </div>
@@ -663,6 +934,6 @@
   <!-- TOAST -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
