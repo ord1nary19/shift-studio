@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306080B'/%3E%3Cpath d='M16 44L32 16L48 44H37L32 34.5L27 44H16Z' fill='%23BAFF29'/%3E%3Ccircle cx='32' cy='48' r='3.5' fill='%2338BDF8'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <!-- TOP LASER SCROLL PROGRESS -->
@@ -35,7 +35,7 @@
 
       <nav class="nav" aria-label="Навигация">
         <a href="#live-builder">Симулятор</a>
-        <a href="#cases">Кейсы (6)</a>
+        <a href="#cases">Кейсы (7)</a>
         <a href="#compare">vs Тильда</a>
         <a href="#pricing">Тарифы</a>
         <a href="#calculator">Калькулятор</a>
@@ -70,7 +70,7 @@
     <div class="mobile-menu" id="mobileMenu" hidden>
       <div class="container mobile-menu__inner">
         <a href="#live-builder">Живой симулятор вашего сайта</a>
-        <a href="#cases">6 живых кейсов в сети</a>
+        <a href="#cases">7 живых кейсов в сети</a>
         <a href="#compare">Чистый код vs Конструктор</a>
         <a href="#pricing">Тарифы: Базовый / Средний / Ультра</a>
         <a href="#calculator">Калькулятор бюджета</a>
@@ -140,7 +140,7 @@
                 <path d="M5 12H19M13 6L19 12L13 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
-            <a href="#cases" class="btn btn--ghost btn--lg magnetic">Смотреть 6 живых кейсов</a>
+            <a href="#cases" class="btn btn--ghost btn--lg magnetic">Смотреть 7 живых кейсов</a>
           </div>
         </div>
 
@@ -171,7 +171,7 @@
               <div class="direct-pass__stats">
                 <div>
                   <span>В сети сейчас</span>
-                  <strong>6 кейсов</strong>
+                  <strong>7 кейсов</strong>
                 </div>
                 <div>
                   <span>Абонентка</span>
@@ -214,7 +214,7 @@
           <span>БЕСПЛАТНЫЙ ПРОБНИК 0 ₽</span><i>///</i>
           <span>АДМИНКА ЦЕН С ТЕЛЕФОНА</span><i>///</i>
           <span>ЗАПУСК ЗА 1–2 ДНЯ</span><i>///</i>
-          <span>6 ЖИВЫХ КЕЙСОВ В СЕТИ</span><i>///</i>
+          <span>7 ЖИВЫХ КЕЙСОВ В СЕТИ</span><i>///</i>
           <span>ВСЕ ИСХОДНИКИ ВАШИ</span><i>///</i>
         </div>
         <div class="marquee__group mono">
@@ -223,7 +223,7 @@
           <span>БЕСПЛАТНЫЙ ПРОБНИК 0 ₽</span><i>///</i>
           <span>АДМИНКА ЦЕН С ТЕЛЕФОНА</span><i>///</i>
           <span>ЗАПУСК ЗА 1–2 ДНЯ</span><i>///</i>
-          <span>6 ЖИВЫХ КЕЙСОВ В СЕТИ</span><i>///</i>
+          <span>7 ЖИВЫХ КЕЙСОВ В СЕТИ</span><i>///</i>
           <span>ВСЕ ИСХОДНИКИ ВАШИ</span><i>///</i>
         </div>
       </div>
@@ -380,12 +380,12 @@
         <div class="section-bar reveal">
           <div>
             <span class="kicker mono">02 · ЖИВЫЕ КЕЙСЫ В СЕТИ</span>
-            <h2>6 реальных сайтов — от базового до ультра</h2>
+            <h2>7 реальных сайтов — от базового до ультра</h2>
             <p>На каждом проекте указан его класс и честная вилка цены. Нажмите <strong>«Открыть LIVE»</strong>, чтобы потыкать готовый сайт прямо здесь в рамке ПК или телефона.</p>
           </div>
 
           <div class="tier-filter" id="caseFilter" role="tablist" aria-label="Фильтр проектов по тарифу">
-            <button type="button" role="tab" aria-selected="true" class="filter-pill is-active" data-filter="all">Все (6)</button>
+            <button type="button" role="tab" aria-selected="true" class="filter-pill is-active" data-filter="all">Все (7)</button>
             <button type="button" role="tab" aria-selected="false" class="filter-pill" data-filter="base">Базовый · 2.5–4к</button>
             <button type="button" role="tab" aria-selected="false" class="filter-pill" data-filter="opt">Средний · 5–7.5к</button>
             <button type="button" role="tab" aria-selected="false" class="filter-pill" data-filter="prem">Ультра · 8.5–12к</button>
@@ -526,6 +526,7 @@
                 <span>Открыть LIVE →</span>
               </button>
               <div class="tier-benchmark__more">
+                <button type="button" class="mini-case-link" data-open-live="magnat">Мебель «Магнат»</button>
                 <button type="button" class="mini-case-link" data-open-live="zoomir">ЗООМИР Орск</button>
                 <button type="button" class="mini-case-link" data-open-live="bankrotstvo">Банкротство ФЗ-127</button>
               </div>
@@ -934,6 +935,6 @@
   <!-- TOAST -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

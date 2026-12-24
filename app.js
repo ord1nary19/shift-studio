@@ -603,6 +603,19 @@
       gradient: 'linear-gradient(135deg, #0D1E2E 0%, #163954 58%, #38BDF8 100%)'
     },
     {
+      id: 'magnat',
+      tier: 'opt',
+      tierLabel: 'Средний · Новинка',
+      price: '5 000 – 7 500 ₽',
+      niche: 'Мебельный салон · Пермь',
+      title: 'МАГНАТ · Интерактивный шоурум',
+      desc: 'Полноэкранный Hero с 3 живыми сценами, виртуальный шоурум с точками прямо на фото мебели, каталог с выбором оттенков, 3D-подбор ткани, рассрочка, статус 2 салонов и ПИН-админка.',
+      tags: ['Шоурум с точками', '3D-ткани', 'Рассрочка', 'Админка ПИН'],
+      url: 'https://ord1nary19.github.io/magnat-mebel-perm/?v=4',
+      shortUrl: 'ord1nary19.github.io/magnat-mebel-perm',
+      gradient: 'linear-gradient(135deg, #161310 0%, #2D241C 58%, #C99A63 100%)'
+    },
+    {
       id: 'hameleon',
       tier: 'opt',
       tierLabel: 'Средний · Эталон',
