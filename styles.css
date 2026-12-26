@@ -171,14 +171,15 @@ h1, h2, h3, h4 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 10px;
   min-height: 70px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
 .brand__mark {
@@ -241,25 +242,26 @@ body.no-winter .pass-santa-hat {
   display: flex;
   flex-direction: column;
   line-height: 1.2;
+  white-space: nowrap;
 }
 
 .brand__text strong {
   font-family: var(--font-head);
-  font-size: 13.5px;
+  font-size: 13px;
   letter-spacing: 0.04em;
   color: var(--ink);
 }
 
 .brand__text small {
-  font-size: 10px;
+  font-size: 9.5px;
   color: var(--muted);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
 }
 
 .nav {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 13px;
 }
 
 .nav a {

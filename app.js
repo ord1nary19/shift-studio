@@ -1205,10 +1205,24 @@
   /* ---------------- 02 · PORTFOLIO CASES (REAL SCREENSHOTS + 3D TILT) ---------------- */
   const CASES = [
     {
-      id: 'gubaha',
+      id: 'shift-ultra',
       tier: 'prem',
       tierLabel: 'Ультра · Эталон',
       price: '8 500 – 12 000 ₽',
+      niche: 'Вы сейчас на сайте Ультра-класса',
+      title: 'SHIFT STUDIO · Флагман (этот сайт)',
+      desc: 'Максимальный уровень интерактива: 3D-физика бейджа, X-Ray инспектор с FPS, командное меню ⌘K, симулятор с ПИН-админкой, 5-точечная анатомия, пульт окупаемости, скретч-карта и музыкальные гирлянды.',
+      tags: ['X-Ray + ⌘K', '3D-физика + SFX', 'Симулятор + ПИН', 'Скретч-карта + 30 дн.'],
+      url: '#playground',
+      shortUrl: 'ord1nary19.github.io/shift-studio',
+      thumb: 'case-shift.jpg',
+      isSelfUltra: true
+    },
+    {
+      id: 'gubaha',
+      tier: 'opt',
+      tierLabel: 'Средний',
+      price: '5 000 – 7 500 ₽',
       niche: 'Туризм · Прокат снегоходов · Губаха',
       title: 'ЭСКАРП · Снегоходные туры',
       desc: 'Живая погода Губахи через API, живой снегопад, 11 реальных фото с лайтбоксом, конструктор именных PNG-сертификатов, 2-местные тарифы, MAX + ВК и админка цен.',
@@ -1326,8 +1340,8 @@
                 ${c.tags.map((t) => `<span>${t}</span>`).join('')}
               </div>
               <div class="case-actions">
-                <button type="button" class="btn btn--accent btn--sm js-open-live" data-cid="${c.id}">Открыть LIVE</button>
-                <a href="${c.url}" class="btn btn--ghost btn--sm" target="_blank" rel="noopener noreferrer" aria-label="Открыть ${c.title} в новой вкладке">↗</a>
+                <button type="button" class="btn btn--accent btn--sm js-open-live" data-cid="${c.id}">${c.isSelfUltra ? 'Запустить Ультра-тур' : 'Открыть LIVE'}</button>
+                <a href="${c.url}" class="btn btn--ghost btn--sm" ${c.isSelfUltra ? '' : 'target="_blank" rel="noopener noreferrer"'} aria-label="Открыть ${c.title}">↗</a>
               </div>
             </div>
           </article>
@@ -1807,6 +1821,13 @@
   function openLiveModal(caseId) {
     const found = CASES.find((c) => c.id === caseId);
     if (!found) return;
+    if (found.isSelfUltra) {
+      if (!garlandLit) setGarland(true);
+      playSfx('success');
+      document.getElementById('playground')?.scrollIntoView({ behavior: 'smooth' });
+      showToast('⚡ Вы прямо сейчас на сайте Ультра-класса! Потыкайте 5 точек +, пульт, X-Ray, ⌘K и скретч-карту');
+      return;
+    }
     currentLiveCase = found;
     document.getElementById('liveModalTitle').textContent = found.title;
     document.getElementById('liveModalTier').textContent = `${found.tierLabel} · ${found.price}`;
@@ -1934,8 +1955,8 @@
       tierName = 'УЛЬТРА · ФЛАГМАН (8.5–12к)';
       levelText = 'Ультра · 2–3 дня';
       fillPct = 96;
-      benchId = 'gubaha';
-      benchName = 'Снегоходы Губаха · ЭСКАРП (Ультра)';
+      benchId = 'shift-ultra';
+      benchName = 'SHIFT STUDIO · Этот сайт (Ультра)';
     } else if (total >= 4500 || calcType === 'quiz' || calcType === 'catalog') {
       tierName = 'СРЕДНИЙ · ВСЁ ВКЛЮЧЕНО (5–7.5к)';
       levelText = 'Средний · 1–2 дня';
