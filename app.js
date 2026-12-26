@@ -60,29 +60,370 @@
     btn.addEventListener('click', () => openMaxChannel());
   });
 
-  /* ---------------- TOP LASER SCROLL PROGRESS ---------------- */
+  /* ---------------- WEB AUDIO TACTILE SYNTH ENGINE (SFX) ---------------- */
+  let sfxEnabled = true;
+  let audioCtx = null;
+
+  function ensureAudio() {
+    if (!sfxEnabled) return null;
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  function playSfx(type = 'tick') {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    try {
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      if (type === 'tick') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(620, now);
+        osc.frequency.exponentialRampToValueAtTime(240, now + 0.045);
+        gain.gain.setValueAtTime(0.045, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+        osc.start(now);
+        osc.stop(now + 0.055);
+      } else if (type === 'pop') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(420, now);
+        osc.frequency.exponentialRampToValueAtTime(780, now + 0.08);
+        gain.gain.setValueAtTime(0.05, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+        osc.start(now);
+        osc.stop(now + 0.095);
+      } else if (type === 'scan') {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(190, now);
+        osc.frequency.exponentialRampToValueAtTime(920, now + 0.22);
+        gain.gain.setValueAtTime(0.035, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+        osc.start(now);
+        osc.stop(now + 0.26);
+      } else if (type === 'success') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(659.25, now + 0.07);
+        osc.frequency.setValueAtTime(783.99, now + 0.14);
+        gain.gain.setValueAtTime(0.045, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+        osc.start(now);
+        osc.stop(now + 0.3);
+      }
+    } catch {}
+  }
+
+  const sfxToggleBtn = document.getElementById('sfxToggleBtn');
+  const mobileSfxBtn = document.getElementById('mobileSfxBtn');
+  function setSfx(on) {
+    sfxEnabled = on;
+    if (sfxToggleBtn) {
+      sfxToggleBtn.classList.toggle('is-on', on);
+      sfxToggleBtn.setAttribute('aria-pressed', String(on));
+      sfxToggleBtn.textContent = on ? '🔊' : '🔇';
+    }
+    if (mobileSfxBtn) mobileSfxBtn.textContent = on ? '🔊 Звук: ВКЛ' : '🔇 Звук: ВЫКЛ';
+    if (on) playSfx('pop');
+    showToast(on ? '🔊 Тактильные звуки интерфейса включены' : '🔇 Звуки интерфейса выключены');
+  }
+  if (sfxToggleBtn) sfxToggleBtn.addEventListener('click', () => setSfx(!sfxEnabled));
+  if (mobileSfxBtn) mobileSfxBtn.addEventListener('click', () => setSfx(!sfxEnabled));
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('button, .wheel-chip, .b-chip, .b-theme-btn, .filter-pill, .calc-type-btn, .t-chip, .cmd-item');
+    if (btn && btn.id !== 'sfxToggleBtn' && btn.id !== 'mobileSfxBtn') {
+      playSfx('tick');
+    }
+  }, { passive: true });
+
+  /* ---------------- AMBIENT WINTER SNOWFALL CANVAS + SANTA HAT SPARK BURST ---------------- */
+  const snowCanvas = document.getElementById('snowCanvas');
+  const snowToggleBtn = document.getElementById('snowToggleBtn');
+  const mobileSnowBtn = document.getElementById('mobileSnowBtn');
+  let snowEnabled = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const snowFlakes = [];
+  const sparkBurst = [];
+  let snowWind = 0;
+
+  if (snowCanvas) {
+    const sCtx = snowCanvas.getContext('2d');
+    let sw = 0, sh = 0;
+
+    function resizeSnow() {
+      sw = window.innerWidth;
+      sh = window.innerHeight;
+      snowCanvas.width = sw;
+      snowCanvas.height = sh;
+      if (snowFlakes.length === 0) {
+        const count = sw < 700 ? 24 : 44;
+        for (let i = 0; i < count; i++) {
+          snowFlakes.push({
+            x: Math.random() * sw,
+            y: Math.random() * sh,
+            r: Math.random() * 2.1 + 0.9,
+            vy: Math.random() * 0.65 + 0.3,
+            vx: (Math.random() - 0.5) * 0.35,
+            a: Math.random() * 0.38 + 0.14,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+    }
+
+    function spawnFestiveBurst(x, y) {
+      const cols = ['#BAFF29', '#38BDF8', '#FFFFFF', '#FF6B2B'];
+      for (let i = 0; i < 26; i++) {
+        const ang = (Math.PI * 2 * i) / 26 + Math.random() * 0.3;
+        const spd = 2.2 + Math.random() * 4.5;
+        sparkBurst.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 1.5,
+          r: Math.random() * 2.8 + 1.5,
+          life: 1,
+          col: cols[i % cols.length]
+        });
+      }
+      playSfx('success');
+    }
+
+    const brandHat = document.getElementById('brandMarkHatTrigger');
+    if (brandHat) {
+      brandHat.addEventListener('click', (e) => {
+        const rect = brandHat.getBoundingClientRect();
+        spawnFestiveBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        brandHat.classList.remove('is-wiggle');
+        void brandHat.offsetWidth;
+        brandHat.classList.add('is-wiggle');
+        showToast('🎄 С наступающим Новым годом от SHIFT STUDIO! Пробник за 0 ₽ ждёт вас');
+      });
+    }
+
+    const passHat = document.getElementById('passSantaHat');
+    if (passHat) {
+      passHat.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const rect = passHat.getBoundingClientRect();
+        spawnFestiveBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      });
+    }
+
+    function renderSnow() {
+      sCtx.clearRect(0, 0, sw, sh);
+      if (snowEnabled) {
+        for (let i = 0; i < snowFlakes.length; i++) {
+          const f = snowFlakes[i];
+          f.phase += 0.015;
+          f.y += f.vy;
+          f.x += f.vx + Math.sin(f.phase) * 0.28 + snowWind * 0.04;
+          if (f.y > sh + 8) { f.y = -8; f.x = Math.random() * sw; }
+          if (f.x > sw + 8) f.x = -8;
+          if (f.x < -8) f.x = sw + 8;
+
+          sCtx.beginPath();
+          sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          sCtx.fillStyle = `rgba(226, 240, 255, ${f.a})`;
+          sCtx.fill();
+        }
+      }
+
+      for (let i = sparkBurst.length - 1; i >= 0; i--) {
+        const p = sparkBurst[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.14;
+        p.life -= 0.024;
+        if (p.life <= 0) {
+          sparkBurst.splice(i, 1);
+          continue;
+        }
+        sCtx.beginPath();
+        sCtx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
+        sCtx.fillStyle = p.col;
+        sCtx.globalAlpha = p.life;
+        sCtx.fill();
+      }
+      sCtx.globalAlpha = 1;
+      snowWind *= 0.94;
+      window.requestAnimationFrame(renderSnow);
+    }
+
+    resizeSnow();
+    window.addEventListener('resize', resizeSnow);
+    renderSnow();
+  }
+
+  function setSnow(on) {
+    snowEnabled = on;
+    document.body.classList.toggle('no-winter', !on);
+    if (snowToggleBtn) {
+      snowToggleBtn.classList.toggle('is-on', on);
+      snowToggleBtn.setAttribute('aria-pressed', String(on));
+    }
+    if (mobileSnowBtn) mobileSnowBtn.textContent = on ? '❄ Снег: ВКЛ' : '❄ Снег: ВЫКЛ';
+    showToast(on ? '❄ Зимний режим включён' : 'Зимний режим выключен');
+  }
+  if (snowToggleBtn) snowToggleBtn.addEventListener('click', () => setSnow(!snowEnabled));
+  if (mobileSnowBtn) mobileSnowBtn.addEventListener('click', () => setSnow(!snowEnabled));
+
+  /* ---------------- AMBIENT CURSOR GLOW + RIPPLE ---------------- */
+  const cursorGlow = document.getElementById('cursorGlow');
+  const hudXY = document.getElementById('hudXY');
+  let curMx = -400, curMy = -400, lastCurX = 0;
+
+  window.addEventListener('pointermove', (e) => {
+    snowWind = Math.max(-18, Math.min(18, (e.clientX - lastCurX) * 0.45));
+    lastCurX = e.clientX;
+    curMx = e.clientX;
+    curMy = e.clientY;
+    if (cursorGlow) {
+      cursorGlow.style.transform = `translate3d(${curMx - 220}px, ${curMy - 220}px, 0)`;
+    }
+    if (hudXY && document.body.classList.contains('is-xray')) {
+      hudXY.textContent = `${Math.round(curMx)}, ${Math.round(curMy)}`;
+    }
+  }, { passive: true });
+
+  document.querySelectorAll('.ripple-btn').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      const rect = btn.getBoundingClientRect();
+      const wave = document.createElement('span');
+      wave.className = 'btn-ripple';
+      wave.style.left = `${e.clientX - rect.left}px`;
+      wave.style.top = `${e.clientY - rect.top}px`;
+      btn.appendChild(wave);
+      window.setTimeout(() => wave.remove(), 600);
+    });
+  });
+
+  /* ---------------- TOP LASER SCROLL PROGRESS + VELOCITY + CHAPTER RAIL ---------------- */
   const scrollBar = document.getElementById('scrollProgress');
+  const hudVel = document.getElementById('hudVel');
+  const marqueeTrack = document.querySelector('.marquee__track');
+  const chapterDots = Array.from(document.querySelectorAll('#chapterRail .cr-dot'));
+  let lastScrollY = window.scrollY;
+  let lastScrollTs = performance.now();
+  let scrollSkew = 0;
+
   function updateScrollBar() {
+    const now = performance.now();
+    const dy = Math.abs(window.scrollY - lastScrollY);
+    const dt = Math.max(16, now - lastScrollTs);
+    const vel = Math.round((dy / dt) * 1000);
+    if (hudVel && document.body.classList.contains('is-xray')) {
+      hudVel.textContent = `${vel} px/s`;
+    }
+    scrollSkew = Math.max(-7, Math.min(7, (window.scrollY - lastScrollY) * 0.08));
+    if (marqueeTrack) {
+      marqueeTrack.style.setProperty('--m-skew', `${scrollSkew.toFixed(2)}deg`);
+      window.clearTimeout(updateScrollBar._skewT);
+      updateScrollBar._skewT = window.setTimeout(() => {
+        marqueeTrack.style.setProperty('--m-skew', '0deg');
+      }, 110);
+    }
+    lastScrollY = window.scrollY;
+    lastScrollTs = now;
+
     const h = document.documentElement;
     const max = h.scrollHeight - h.clientHeight;
     const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
     scrollBar.style.width = `${Math.min(100, Math.max(0, pct)).toFixed(2)}%`;
+
+    // Chapter Rail spy
+    const probe = window.scrollY + window.innerHeight * 0.35;
+    let currentId = 'heroSection';
+    chapterDots.forEach((dot) => {
+      const sec = document.getElementById(dot.getAttribute('data-sec'));
+      if (sec && sec.offsetTop <= probe) currentId = sec.id;
+    });
+    chapterDots.forEach((dot) => dot.classList.toggle('is-active', dot.getAttribute('data-sec') === currentId));
   }
   window.addEventListener('scroll', updateScrollBar, { passive: true });
   updateScrollBar();
+
+  /* ---------------- X-RAY CODE INSPECTOR MODE + LIVE FPS HUD ---------------- */
+  const xrayToggleBtn = document.getElementById('xrayToggleBtn');
+  const xrayHud = document.getElementById('xrayHud');
+  const xrayBeam = document.getElementById('xrayScanBeam');
+  const hudFps = document.getElementById('hudFps');
+  const hudLoad = document.getElementById('hudLoad');
+  let xrayActive = false;
+  let fpsFrames = 0;
+  let fpsLast = performance.now();
+
+  try {
+    const navTiming = performance.getEntriesByType('navigation')[0];
+    const ms = navTiming && navTiming.domContentLoadedEventEnd > 0
+      ? Math.round(navTiming.domContentLoadedEventEnd)
+      : 240;
+    if (hudLoad) hudLoad.textContent = `${Math.min(990, Math.max(95, ms))}ms`;
+  } catch {}
+
+  function tickFps(now) {
+    fpsFrames++;
+    if (now - fpsLast >= 500) {
+      const fps = Math.min(144, Math.round((fpsFrames * 1000) / (now - fpsLast)));
+      if (hudFps) hudFps.textContent = String(fps);
+      fpsFrames = 0;
+      fpsLast = now;
+    }
+    if (xrayActive) window.requestAnimationFrame(tickFps);
+  }
+
+  function setXray(on) {
+    xrayActive = on;
+    document.body.classList.toggle('is-xray', on);
+    if (xrayToggleBtn) {
+      xrayToggleBtn.classList.toggle('is-on', on);
+      xrayToggleBtn.setAttribute('aria-pressed', String(on));
+    }
+    if (xrayHud) xrayHud.hidden = !on;
+    if (on) {
+      playSfx('scan');
+      if (xrayBeam) {
+        xrayBeam.classList.remove('is-scanning');
+        void xrayBeam.offsetWidth;
+        xrayBeam.classList.add('is-scanning');
+      }
+      fpsFrames = 0;
+      fpsLast = performance.now();
+      window.requestAnimationFrame(tickFps);
+      showToast('⚡ X-RAY включён: видно инженерную сетку, реальный FPS и чистый код');
+    }
+  }
+
+  if (xrayToggleBtn) xrayToggleBtn.addEventListener('click', () => setXray(!xrayActive));
+  const heroXrayBtn = document.getElementById('heroXrayBtn');
+  if (heroXrayBtn) heroXrayBtn.addEventListener('click', () => setXray(!xrayActive));
+  const mobileXrayBtn = document.getElementById('mobileXrayBtn');
+  if (mobileXrayBtn) mobileXrayBtn.addEventListener('click', () => setXray(!xrayActive));
+  const xrayHudClose = document.getElementById('xrayHudClose');
+  if (xrayHudClose) xrayHudClose.addEventListener('click', () => setXray(false));
 
   /* ---------------- ACCENT PALETTE SWITCHER ---------------- */
   const ACCENT_HEX = { volt: '#BAFF29', ice: '#38BDF8', ember: '#FF6B2B' };
   let activeAccent = 'volt';
 
-  document.querySelectorAll('#accentSwitcher .accent-dot').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeAccent = btn.getAttribute('data-accent-pick') || 'volt';
-      document.documentElement.setAttribute('data-accent', activeAccent);
-      document.querySelectorAll('#accentSwitcher .accent-dot').forEach((b) => {
-        b.classList.toggle('is-active', b === btn);
-      });
+  function setAccent(pick) {
+    activeAccent = pick || 'volt';
+    document.documentElement.setAttribute('data-accent', activeAccent);
+    document.querySelectorAll('#accentSwitcher .accent-dot').forEach((b) => {
+      b.classList.toggle('is-active', b.getAttribute('data-accent-pick') === activeAccent);
     });
+  }
+
+  document.querySelectorAll('#accentSwitcher .accent-dot').forEach((btn) => {
+    btn.addEventListener('click', () => setAccent(btn.getAttribute('data-accent-pick')));
   });
 
   /* ---------------- MOBILE MENU ---------------- */
@@ -115,6 +456,7 @@
     let cw = 0, ch = 0;
     const mouse = { x: -999, y: -999 };
     const nodes = [];
+    const pulses = [];
 
     function resizeCanvas() {
       const rect = heroSection.getBoundingClientRect();
@@ -126,14 +468,14 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       nodes.length = 0;
-      const count = Math.min(54, Math.max(24, Math.floor((cw * ch) / 18000)));
+      const count = Math.min(58, Math.max(26, Math.floor((cw * ch) / 16500)));
       for (let i = 0; i < count; i++) {
         nodes.push({
           x: Math.random() * cw,
           y: Math.random() * ch,
-          vx: (Math.random() - 0.5) * 0.42,
-          vy: (Math.random() - 0.5) * 0.42,
-          r: Math.random() * 1.6 + 1
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          r: Math.random() * 1.7 + 1
         });
       }
     }
@@ -142,6 +484,25 @@
       const rect = heroSection.getBoundingClientRect();
       mouse.x = e.clientX - rect.left;
       mouse.y = e.clientY - rect.top;
+    });
+
+    heroSection.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button, a, input, #directPass')) return;
+      const rect = heroSection.getBoundingClientRect();
+      const cx = e.clientX - rect.left;
+      const cy = e.clientY - rect.top;
+      pulses.push({ x: cx, y: cy, r: 8, a: 0.75 });
+      nodes.forEach((n) => {
+        const dx = n.x - cx;
+        const dy = n.y - cy;
+        const dist = Math.max(18, Math.hypot(dx, dy));
+        if (dist < 220) {
+          const force = (1 - dist / 220) * 5.2;
+          n.vx += (dx / dist) * force;
+          n.vy += (dy / dist) * force;
+        }
+      });
+      playSfx('pop');
     });
 
     heroSection.addEventListener('pointerleave', () => {
@@ -153,33 +514,53 @@
       ctx.clearRect(0, 0, cw, ch);
       const col = ACCENT_HEX[activeAccent] || '#BAFF29';
 
+      for (let i = pulses.length - 1; i >= 0; i--) {
+        const p = pulses[i];
+        p.r += 5.5;
+        p.a -= 0.024;
+        if (p.a <= 0) {
+          pulses.splice(i, 1);
+          continue;
+        }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.strokeStyle = col;
+        ctx.globalAlpha = p.a;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+      }
+
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
         n.x += n.vx;
         n.y += n.vy;
+        n.vx *= 0.992;
+        n.vy *= 0.992;
+        if (Math.abs(n.vx) < 0.16) n.vx += (Math.random() - 0.5) * 0.08;
+        if (Math.abs(n.vy) < 0.16) n.vy += (Math.random() - 0.5) * 0.08;
         if (n.x < 0 || n.x > cw) n.vx *= -1;
         if (n.y < 0 || n.y > ch) n.vy *= -1;
 
         const dm = Math.hypot(n.x - mouse.x, n.y - mouse.y);
-        if (dm < 170) {
+        if (dm < 185) {
           ctx.beginPath();
           ctx.moveTo(n.x, n.y);
           ctx.lineTo(mouse.x, mouse.y);
           ctx.strokeStyle = col;
-          ctx.globalAlpha = (1 - dm / 170) * 0.35;
-          ctx.lineWidth = 1;
+          ctx.globalAlpha = (1 - dm / 185) * 0.4;
+          ctx.lineWidth = 1.1;
           ctx.stroke();
         }
 
         for (let j = i + 1; j < nodes.length; j++) {
           const m = nodes[j];
           const d = Math.hypot(n.x - m.x, n.y - m.y);
-          if (d < 125) {
+          if (d < 130) {
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
             ctx.lineTo(m.x, m.y);
             ctx.strokeStyle = '#FFFFFF';
-            ctx.globalAlpha = (1 - d / 125) * 0.08;
+            ctx.globalAlpha = (1 - d / 130) * 0.085;
             ctx.lineWidth = 1;
             ctx.stroke();
           }
@@ -187,8 +568,8 @@
 
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = dm < 170 ? col : '#FFFFFF';
-        ctx.globalAlpha = dm < 170 ? 0.85 : 0.25;
+        ctx.fillStyle = dm < 185 ? col : '#FFFFFF';
+        ctx.globalAlpha = dm < 185 ? 0.9 : 0.25;
         ctx.fill();
       }
       ctx.globalAlpha = 1;
@@ -208,26 +589,22 @@
 
   function scrambleTo(target) {
     let frame = 0;
-    const totalFrames = 22;
+    const totalFrames = 20;
     const timer = window.setInterval(() => {
       frame++;
       const revealed = Math.floor((frame / totalFrames) * target.length);
       let out = '';
       for (let i = 0; i < target.length; i++) {
-        if (target[i] === ' ') {
-          out += ' ';
-        } else if (i < revealed) {
-          out += target[i];
-        } else {
-          out += SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
-        }
+        if (target[i] === ' ') out += ' ';
+        else if (i < revealed) out += target[i];
+        else out += SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
       }
       morphEl.textContent = out;
       if (frame >= totalFrames) {
         morphEl.textContent = target;
         window.clearInterval(timer);
       }
-    }, 32);
+    }, 30);
   }
 
   if (morphEl) {
@@ -237,7 +614,7 @@
     }, 3400);
   }
 
-  /* ---------------- SCROLL REVEAL & CURSOR SPOTLIGHT & MAGNETIC BUTTONS ---------------- */
+  /* ---------------- SCROLL REVEAL, COUNT-UP, SPOTLIGHT, 3D TILT & MAGNETIC ---------------- */
   const revealObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -247,10 +624,32 @@
         }
       });
     },
-    { threshold: 0.1 }
+    { threshold: 0.08 }
   );
-
   document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+  const countObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = Number(el.getAttribute('data-target') || 0);
+        const suffix = el.getAttribute('data-suffix') || '';
+        const t0 = performance.now();
+        const dur = 900;
+        function step(now) {
+          const p = Math.min(1, (now - t0) / dur);
+          const ease = 1 - Math.pow(1 - p, 3);
+          el.textContent = `${Math.round(target * ease)}${suffix}`;
+          if (p < 1) window.requestAnimationFrame(step);
+        }
+        window.requestAnimationFrame(step);
+        countObserver.unobserve(el);
+      });
+    },
+    { threshold: 0.3 }
+  );
+  document.querySelectorAll('.count-up').forEach((el) => countObserver.observe(el));
 
   function bindSpotlights(root = document) {
     root.querySelectorAll('.spotlight-card').forEach((card) => {
@@ -263,12 +662,32 @@
       });
     });
   }
+
+  function bindTiltCards(root = document) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    root.querySelectorAll('.tilt-card').forEach((card) => {
+      if (card.dataset.tiltBound) return;
+      card.dataset.tiltBound = '1';
+      card.addEventListener('pointermove', (e) => {
+        if (window.innerWidth < 900) return;
+        const r = card.getBoundingClientRect();
+        const rx = ((e.clientY - r.top) / r.height - 0.5) * -7;
+        const ry = ((e.clientX - r.left) / r.width - 0.5) * 8;
+        card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
+
   bindSpotlights();
+  bindTiltCards();
 
   document.querySelectorAll('.magnetic').forEach((btn) => {
     btn.addEventListener('pointermove', (e) => {
       const r = btn.getBoundingClientRect();
-      const dx = ((e.clientX - r.left) / r.width - 0.5) * 8;
+      const dx = ((e.clientX - r.left) / r.width - 0.5) * 9;
       const dy = ((e.clientY - r.top) / r.height - 0.5) * 6;
       btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
     });
@@ -286,11 +705,9 @@
     wheelIdx = idx % wheelChips.length;
     wheelChips.forEach((c, i) => c.classList.toggle('is-active', i === wheelIdx));
   }
-
   function startWheel() {
     wheelTimer = window.setInterval(() => setWheel(wheelIdx + 1), 2400);
   }
-
   wheelChips.forEach((chip, i) => {
     chip.addEventListener('click', () => {
       window.clearInterval(wheelTimer);
@@ -348,25 +765,22 @@
     startY = e.clientY - py;
     passEl.setPointerCapture(e.pointerId);
   });
-
   passEl.addEventListener('pointermove', (e) => {
     if (!dragging) return;
     px = Math.max(-95, Math.min(95, e.clientX - startX));
     py = Math.max(-45, Math.min(65, e.clientY - startY));
   });
-
   function stopDrag() { dragging = false; }
   passEl.addEventListener('pointerup', stopDrag);
   passEl.addEventListener('pointercancel', stopDrag);
 
   shakeBtn.addEventListener('click', () => {
-    vx += (Math.random() > 0.5 ? 1 : -1) * 28;
-    vy += 14;
+    vx += (Math.random() > 0.5 ? 1 : -1) * 30;
+    vy += 15;
   });
-
   tickPhysics();
 
-  /* ---------------- 01 · SHIFT LIVE ENGINE (INSTANT MINI-SITE SIMULATOR) ---------------- */
+  /* ---------------- 01 · SHIFT LIVE ENGINE 2.0 (RANDOMIZER + LIVE MINI-ADMIN) ---------------- */
   const SIM_DATA = {
     auto: {
       domain: 'turbo-service.ru',
@@ -381,7 +795,7 @@
         { name: 'ТО + масла', price: 3200 },
         { name: 'Ходовая', price: 4500 },
         { name: 'Автосвет / Bi-LED', price: 14900 },
-        { name: 'Детейлинг', price: 8500 }
+        { name: 'Чип-тюнинг', price: 9500 }
       ]
     },
     mebel: {
@@ -396,8 +810,8 @@
       opts: [
         { name: 'ЛДСП Egger', price: 78000 },
         { name: 'Эмаль / МДФ', price: 112000 },
-        { name: 'Шкаф-купе', price: 54000 },
-        { name: 'Гардеробная', price: 68000 }
+        { name: 'Шкаф-купе', price: 37000 },
+        { name: 'Диван на заказ', price: 35400 }
       ]
     },
     repair: {
@@ -410,7 +824,7 @@
       scales: ['до 40 м²', '40–70 м²', '70+ м²'],
       mult: [1, 1.55, 2.2],
       opts: [
-        { name: 'Косметический', price: 145000 },
+        { name: 'Натяжные потолки', price: 24000 },
         { name: 'Под ключ', price: 320000 },
         { name: 'Санузел', price: 95000 },
         { name: 'Электрика', price: 42000 }
@@ -418,9 +832,9 @@
     },
     tour: {
       domain: 'ural-drive.ru',
-      live: '● Погода: -9 °C · Трасса идеальна',
-      kicker: 'ПРОКАТ ТЕХНИКИ И ТУРЫ · ИНСТРУКТОР ВКЛЮЧЁН',
-      headline: 'Авторские маршруты на снегоходах и квадроциклах без опыта',
+      live: '● Погода: -8 °C · Трасса идеальна',
+      kicker: 'ПРОКАТ 2-МЕСТНОЙ ТЕХНИКИ · ГИД ВКЛЮЧЁН',
+      headline: 'Маршруты на снегоходах и квадроциклах — права не нужны',
       sub: 'Выберите длительность и число машин — бронь уйдёт напрямую гиду.',
       rangeLabel: 'Техника',
       scales: ['1 машина', '2 машины', '3 машины'],
@@ -428,8 +842,8 @@
       opts: [
         { name: 'Тур 1 час', price: 3000 },
         { name: 'Тур 2 часа', price: 6000 },
-        { name: 'Экспедиция 3ч', price: 7900 },
-        { name: 'Сертификат', price: 5000 }
+        { name: 'Тур 3 часа', price: 8000 },
+        { name: 'Сертификат', price: 6000 }
       ]
     },
     shop: {
@@ -458,13 +872,23 @@
       scales: ['Сегодня', 'Срочно 1ч', 'Ночь / Вых.'],
       mult: [1, 1.25, 1.4],
       opts: [
-        { name: 'Диагностика', price: 1500 },
+        { name: 'Химчистка дивана', price: 2500 },
         { name: 'Стандарт', price: 2900 },
         { name: 'Комплекс', price: 4800 },
         { name: 'Экспресс', price: 3600 }
       ]
     }
   };
+
+  const RANDOM_PRESETS = [
+    { biz: 'Детейлинг APEX · Казань', niche: 'auto', theme: 'ember' },
+    { biz: 'Кухни NORD · Самара', niche: 'mebel', theme: 'light' },
+    { biz: 'Прокат снегоходов УРАЛ', niche: 'tour', theme: 'ice' },
+    { biz: 'Химчистка ЧИСТО · Тюмень', niche: 'services', theme: 'volt' },
+    { biz: 'Потолки PRO · Уфа', niche: 'repair', theme: 'light' },
+    { biz: 'Автозвук BASS · Тольятти', niche: 'auto', theme: 'volt' }
+  ];
+  let randCursor = 0;
 
   let simNiche = 'auto';
   let simTheme = 'volt';
@@ -475,6 +899,8 @@
   const simCalcOpts = document.getElementById('simCalcOpts');
   const simRangeInput = document.getElementById('simRangeInput');
   const simInnerToast = document.getElementById('simInnerToast');
+  const simAdminDrawer = document.getElementById('simAdminDrawer');
+  const simAdminPriceInput = document.getElementById('simAdminPriceInput');
 
   function slugifyRu(str) {
     const map = {
@@ -509,6 +935,8 @@
     document.getElementById('simCalcBlock').hidden = !document.getElementById('simModCalc').checked;
     document.getElementById('simLivePill').hidden = !document.getElementById('simModBadge').checked;
     document.getElementById('simTestAdminBtn').hidden = !document.getElementById('simModAdmin').checked;
+    if (!document.getElementById('simModAdmin').checked) simAdminDrawer.hidden = true;
+
     document.getElementById('simTestLeadBtn').textContent = document.getElementById('simModMax').checked
       ? 'Отправить расчёт в MAX →'
       : 'Оставить заявку на сайте →';
@@ -520,6 +948,7 @@
     simCalcOpts.querySelectorAll('.sim-opt-btn').forEach((b) => {
       b.addEventListener('click', () => {
         simOptIdx = Number(b.getAttribute('data-sopt'));
+        if (!simAdminDrawer.hidden) simAdminPriceInput.value = cfg.opts[simOptIdx].price;
         renderSim();
       });
     });
@@ -534,6 +963,21 @@
 
   simBizInput.addEventListener('input', renderSim);
   simRangeInput.addEventListener('input', renderSim);
+
+  document.getElementById('simRandomBtn').addEventListener('click', () => {
+    const preset = RANDOM_PRESETS[randCursor % RANDOM_PRESETS.length];
+    randCursor++;
+    simBizInput.value = preset.biz;
+    simNiche = preset.niche;
+    simTheme = preset.theme;
+    simOptIdx = 0;
+    document.querySelectorAll('#simNiches .b-chip').forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-niche') === simNiche));
+    document.querySelectorAll('#simThemes .b-theme-btn').forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-simtheme') === simTheme));
+    simSite.classList.remove('is-pulse-swap');
+    void simSite.offsetWidth;
+    simSite.classList.add('is-pulse-swap');
+    renderSim();
+  });
 
   document.querySelectorAll('#simNiches .b-chip').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -570,8 +1014,28 @@
     flashSimToast(`✓ Заявка (${price}) сформирована и готова к отправке клиентом в ваш MAX!`);
   });
 
+  // REAL MINI-ADMIN INSIDE THE SIMULATED SITE!
   document.getElementById('simTestAdminBtn').addEventListener('click', () => {
-    flashSimToast('⚙ Мобильная админка: меняйте цены и контакты по ПИН-коду прямо с телефона за 30 сек.');
+    const open = simAdminDrawer.hidden;
+    simAdminDrawer.hidden = !open;
+    if (open) {
+      simAdminPriceInput.value = SIM_DATA[simNiche].opts[simOptIdx].price;
+      simAdminPriceInput.focus();
+    }
+  });
+
+  document.getElementById('simAdminClose').addEventListener('click', () => {
+    simAdminDrawer.hidden = true;
+  });
+
+  document.getElementById('simAdminSaveBtn').addEventListener('click', () => {
+    const val = Number(simAdminPriceInput.value);
+    if (val > 0) {
+      SIM_DATA[simNiche].opts[simOptIdx].price = val;
+      renderSim();
+      simAdminDrawer.hidden = true;
+      flashSimToast(`⚙ Цена обновлена вживую на ${val.toLocaleString('ru-RU')} ₽ — точно так же вы меняете цены на готовом сайте!`);
+    }
   });
 
   document.getElementById('simOrderBtn').addEventListener('click', () => {
@@ -587,7 +1051,7 @@
     openMaxChannel(msg);
   });
 
-  /* ---------------- 02 · PORTFOLIO CASES ---------------- */
+  /* ---------------- 02 · PORTFOLIO CASES (REAL SCREENSHOTS + 3D TILT) ---------------- */
   const CASES = [
     {
       id: 'gubaha',
@@ -596,8 +1060,8 @@
       price: '8 500 – 12 000 ₽',
       niche: 'Туризм · Прокат снегоходов · Губаха',
       title: 'ЭСКАРП · Снегоходные туры',
-      desc: 'Живая погода Губахи через API с автоподбором одежды, 2D-профиль высот хребта с ползунком, конструктор именных PNG-сертификатов, снегопад и калькулятор брони.',
-      tags: ['Погода API', '2D-рельеф', 'PNG-сертификат', '30 дн. правок'],
+      desc: 'Живая погода Губахи через API, живой снегопад, 11 реальных фото с лайтбоксом, конструктор именных PNG-сертификатов, 2-местные тарифы, MAX + ВК и админка цен.',
+      tags: ['Погода API', 'PNG-сертификат', '11 фото + снег', 'MAX + ВК'],
       url: 'https://ord1nary19.github.io/gubaha-snegohod/?v=6',
       shortUrl: 'ord1nary19.github.io/gubaha-snegohod',
       thumb: 'case-gubaha.jpg'
@@ -688,10 +1152,10 @@
   function renderCases() {
     const list = activeFilter === 'all' ? CASES : CASES.filter((c) => c.tier === activeFilter);
     casesGrid.innerHTML = list
-      .map((c) => {
+      .map((c, idx) => {
         const pillCls = c.tier === 'prem' ? 'case-tier-pill--prem' : c.tier === 'opt' ? 'case-tier-pill--opt' : '';
         return `
-          <article class="case-card spotlight-card ${c.tier === 'prem' ? 'case-card--prem' : ''}">
+          <article class="case-card spotlight-card tilt-card ${c.tier === 'prem' ? 'case-card--prem' : ''}" style="animation-delay:${idx * 55}ms">
             <div class="case-preview-top js-open-live" data-cid="${c.id}" role="button" tabindex="0" title="Открыть живой предпросмотр ${c.title}">
               <img src="${c.thumb}" alt="Превью сайта ${c.title}" class="case-thumb-img" loading="lazy" />
               <div class="case-preview-top__row">
@@ -721,6 +1185,7 @@
       .join('');
 
     bindSpotlights(casesGrid);
+    bindTiltCards(casesGrid);
     casesGrid.querySelectorAll('.js-open-live').forEach((btn) => {
       btn.addEventListener('click', () => openLiveModal(btn.getAttribute('data-cid')));
     });
@@ -739,7 +1204,7 @@
     });
   });
 
-  /* ---------------- 03 · INTERACTIVE BEFORE/AFTER LASER SLIDER ---------------- */
+  /* ---------------- 03 · LASER COMPARATOR + 3-YEAR ROI SAVINGS TRACKER ---------------- */
   const compareShell = document.getElementById('compareShell');
   const compareBefore = document.getElementById('compareBefore');
   const compareHandle = document.getElementById('compareHandle');
@@ -755,8 +1220,7 @@
 
   function updateCompareFromEvent(e) {
     const rect = compareShell.getBoundingClientRect();
-    const pct = ((e.clientX - rect.left) / rect.width) * 100;
-    setCompare(pct);
+    setCompare(((e.clientX - rect.left) / rect.width) * 100);
   }
 
   compareShell.addEventListener('pointerdown', (e) => {
@@ -764,18 +1228,269 @@
     compareShell.setPointerCapture(e.pointerId);
     updateCompareFromEvent(e);
   });
-
-  compareShell.addEventListener('pointermove', (e) => {
-    if (!cmpDrag) return;
-    updateCompareFromEvent(e);
-  });
-
+  compareShell.addEventListener('pointermove', (e) => { if (cmpDrag) updateCompareFromEvent(e); });
   compareShell.addEventListener('pointerup', () => { cmpDrag = false; });
   compareShell.addEventListener('pointercancel', () => { cmpDrag = false; });
-
   compareHandle.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft') setCompare(cmpPct - 5);
     if (e.key === 'ArrowRight') setCompare(cmpPct + 5);
+  });
+
+  // LIVE SPEED RACE DUEL (PURE CODE 0.31s VS TILDA 4.18s)
+  const runSpeedRaceBtn = document.getElementById('runSpeedRaceBtn');
+  let raceRaf = null;
+  if (runSpeedRaceBtn) {
+    runSpeedRaceBtn.addEventListener('click', () => {
+      window.cancelAnimationFrame(raceRaf);
+      const barFast = document.getElementById('raceBarFast');
+      const barSlow = document.getElementById('raceBarSlow');
+      const timeFast = document.getElementById('raceTimeFast');
+      const timeSlow = document.getElementById('raceTimeSlow');
+      const statusFast = document.getElementById('raceStatusFast');
+      const statusSlow = document.getElementById('raceStatusSlow');
+
+      const fastDur = 310;
+      const slowDur = 4180;
+      let fastDone = false;
+      const t0 = performance.now();
+      runSpeedRaceBtn.disabled = true;
+      runSpeedRaceBtn.textContent = '⏱ Идёт замер 4G…';
+      statusFast.textContent = '⚡ Загрузка HTML + CSS (45 КБ)...';
+      statusSlow.textContent = '⏳ Подгрузка jQuery, виджетов, шрифтов Тильды (3.8 МБ)...';
+
+      function stepRace(now) {
+        const elapsed = now - t0;
+        const pFast = Math.min(1, elapsed / fastDur);
+        const pSlow = Math.min(1, elapsed / slowDur);
+        barFast.style.width = `${(pFast * 100).toFixed(1)}%`;
+        barSlow.style.width = `${(Math.pow(pSlow, 0.82) * 100).toFixed(1)}%`;
+
+        if (pFast >= 1 && !fastDone) {
+          fastDone = true;
+          timeFast.textContent = '0.31 сек · ГОТОВО ✓';
+          statusFast.textContent = '✓ Сайт уже открылся — клиент изучает прайс и жмёт MAX!';
+          playSfx('success');
+        } else if (!fastDone) {
+          timeFast.textContent = `${(elapsed / 1000).toFixed(2)} сек…`;
+        }
+
+        if (pSlow < 1) {
+          timeSlow.textContent = `${(elapsed / 1000).toFixed(2)} сек · грузится…`;
+          if (elapsed > 2600) {
+            statusSlow.textContent = '⚠ 3-я секунда — половина клиентов с рекламы уже нажала «Назад»!';
+          }
+          raceRaf = window.requestAnimationFrame(stepRace);
+        } else {
+          timeSlow.textContent = '4.18 сек · 43/100';
+          statusSlow.textContent = '✕ Конструктор наконец загрузился — в 13× медленнее чистого кода';
+          runSpeedRaceBtn.disabled = false;
+          runSpeedRaceBtn.textContent = '↻ Повторить гонку';
+        }
+      }
+      raceRaf = window.requestAnimationFrame(stepRace);
+    });
+  }
+
+  // ROI Tracker
+  const roiYearsEl = document.getElementById('roiYears');
+  const roiRateEl = document.getElementById('roiTildaRate');
+
+  function updateRoi() {
+    const years = Number(roiYearsEl.value);
+    const rate = Number(roiRateEl.value);
+    const badTotal = years * rate;
+    const goodTotal = 6000 + years * 250; // one-time middle tier + .ru renewal
+    const saved = Math.max(0, badTotal - goodTotal);
+
+    const yWord = years === 1 ? 'год' : years < 5 ? 'года' : 'лет';
+    document.getElementById('roiYearsVal').textContent = `${years} ${yWord}`;
+    document.getElementById('roiTildaRateVal').textContent = `${rate.toLocaleString('ru-RU')} ₽/год`;
+    document.getElementById('roiBadTotal').textContent = `${badTotal.toLocaleString('ru-RU')} ₽`;
+    document.getElementById('roiGoodTotal').textContent = `${goodTotal.toLocaleString('ru-RU')} ₽`;
+    document.getElementById('roiSaveOut').textContent = `+${saved.toLocaleString('ru-RU')} ₽`;
+    document.getElementById('roiGoodFill').style.width = `${Math.max(8, Math.min(100, (goodTotal / badTotal) * 100)).toFixed(1)}%`;
+  }
+
+  roiYearsEl.addEventListener('input', updateRoi);
+  roiRateEl.addEventListener('input', updateRoi);
+  updateRoi();
+
+  /* ---------------- 06 · INTERACTIVE ROADMAP PROGRESS ---------------- */
+  const roadSteps = document.querySelectorAll('#roadmapSteps .road-step');
+  const roadLineFill = document.getElementById('roadmapLineFill');
+  roadSteps.forEach((stepEl) => {
+    stepEl.addEventListener('mouseenter', () => {
+      const idx = Number(stepEl.getAttribute('data-step') || 1);
+      roadSteps.forEach((s) => s.classList.toggle('is-active', Number(s.getAttribute('data-step')) <= idx));
+      if (roadLineFill) roadLineFill.style.width = `${idx * 25}%`;
+    });
+  });
+
+  /* ---------------- COMMAND PALETTE (⌘K / Ctrl+K) ---------------- */
+  const cmdModal = document.getElementById('cmdModal');
+  const cmdInput = document.getElementById('cmdInput');
+  const cmdList = document.getElementById('cmdList');
+
+  const CMD_ITEMS = [
+    ...CASES.map((c) => ({
+      title: `Открыть LIVE: ${c.title}`,
+      meta: `${c.tierLabel} · ${c.price}`,
+      keywords: `${c.title} ${c.niche} ${c.id} live кейс`,
+      action: () => openLiveModal(c.id)
+    })),
+    {
+      title: 'Включить / выключить X-RAY инспектор кода',
+      meta: 'Клавиша X',
+      keywords: 'xray рентген код fps инспектор',
+      action: () => setXray(!xrayActive)
+    },
+    {
+      title: 'Включить / выключить зимний снег ❄',
+      meta: 'Новогодний режим',
+      keywords: 'снег зима новый год шапка snow',
+      action: () => setSnow(!snowEnabled)
+    },
+    {
+      title: 'Включить / выключить звуки интерфейса 🔊',
+      meta: 'Web Audio SFX',
+      keywords: 'звук sfx клик audio',
+      action: () => setSfx(!sfxEnabled)
+    },
+    {
+      title: 'Запустить гонку скорости (Чистый код vs Тильда)',
+      meta: 'Стресс-тест 4G',
+      keywords: 'скорость тест гонка тильда speed',
+      action: () => {
+        document.getElementById('compare').scrollIntoView({ behavior: 'smooth' });
+        window.setTimeout(() => document.getElementById('runSpeedRaceBtn')?.click(), 450);
+      }
+    },
+    {
+      title: 'Стиль: Volt Lime (Кислотный лайм)',
+      meta: 'Тема сайта',
+      keywords: 'тема цвет volt лайм зеленый',
+      action: () => setAccent('volt')
+    },
+    {
+      title: 'Стиль: Ice Cyber (Холодный ледяной)',
+      meta: 'Тема сайта',
+      keywords: 'тема цвет ice синий голубой',
+      action: () => setAccent('ice')
+    },
+    {
+      title: 'Стиль: Ember Turbo (Горячий графит)',
+      meta: 'Тема сайта',
+      keywords: 'тема цвет ember оранжевый огонь',
+      action: () => setAccent('ember')
+    },
+    {
+      title: 'Перейти в живой симулятор сайта',
+      meta: 'Блок 01',
+      keywords: 'симулятор генератор примерить',
+      action: () => document.getElementById('live-builder').scrollIntoView({ behavior: 'smooth' })
+    },
+    {
+      title: 'Рассчитать бюджет в калькуляторе',
+      meta: 'Блок 05',
+      keywords: 'калькулятор цена бюджет тариф',
+      action: () => document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' })
+    },
+    {
+      title: 'Запросить бесплатный пробник за 0 ₽ в MAX',
+      meta: 'Промокод SHIFT-0₽',
+      keywords: 'пробник бесплатно max написать заявка',
+      action: () => openMaxChannel('Здравствуйте! Через команду ⌘K на SHIFT STUDIO — хочу бесплатный живой пробник за 0 ₽!')
+    }
+  ];
+
+  let cmdFiltered = [];
+  let cmdActiveIdx = 0;
+
+  function renderCmdList(query = '') {
+    const q = query.trim().toLowerCase();
+    cmdFiltered = q
+      ? CMD_ITEMS.filter((it) => `${it.title} ${it.meta} ${it.keywords}`.toLowerCase().includes(q))
+      : CMD_ITEMS;
+    cmdActiveIdx = 0;
+
+    cmdList.innerHTML = cmdFiltered.length
+      ? cmdFiltered
+          .map(
+            (it, idx) => `
+              <button type="button" class="cmd-item ${idx === 0 ? 'is-selected' : ''}" data-cidx="${idx}">
+                <strong>${it.title}</strong>
+                <span class="mono">${it.meta}</span>
+              </button>
+            `
+          )
+          .join('')
+      : '<div class="cmd-empty mono">Ничего не найдено…</div>';
+
+    cmdList.querySelectorAll('.cmd-item').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-cidx'));
+        closeCmd();
+        cmdFiltered[idx].action();
+      });
+    });
+  }
+
+  cmdInput.addEventListener('keydown', (e) => {
+    if (!cmdFiltered.length) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      cmdActiveIdx = (cmdActiveIdx + (e.key === 'ArrowDown' ? 1 : -1) + cmdFiltered.length) % cmdFiltered.length;
+      cmdList.querySelectorAll('.cmd-item').forEach((el, i) => {
+        el.classList.toggle('is-selected', i === cmdActiveIdx);
+        if (i === cmdActiveIdx) el.scrollIntoView({ block: 'nearest' });
+      });
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      const target = cmdFiltered[cmdActiveIdx];
+      if (target) {
+        closeCmd();
+        target.action();
+      }
+    }
+  });
+
+  function openCmd() {
+    cmdModal.hidden = false;
+    cmdInput.value = '';
+    renderCmdList('');
+    window.setTimeout(() => cmdInput.focus(), 40);
+  }
+
+  function closeCmd() {
+    cmdModal.hidden = true;
+  }
+
+  document.getElementById('cmdOpenBtn').addEventListener('click', openCmd);
+  const mobileCmdBtn = document.getElementById('mobileCmdBtn');
+  if (mobileCmdBtn) mobileCmdBtn.addEventListener('click', openCmd);
+  document.getElementById('cmdCloseBtn').addEventListener('click', closeCmd);
+  document.getElementById('cmdBackdrop').addEventListener('click', closeCmd);
+  cmdInput.addEventListener('input', (e) => renderCmdList(e.target.value));
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (cmdModal.hidden) openCmd();
+      else closeCmd();
+      return;
+    }
+    if (e.key === 'Escape') {
+      if (!cmdModal.hidden) closeCmd();
+      if (!liveModal.hidden) closeLiveModal();
+      return;
+    }
+    if (
+      e.key.toLowerCase() === 'x' &&
+      !e.ctrlKey && !e.metaKey && !e.altKey &&
+      !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName || '')
+    ) {
+      setXray(!xrayActive);
+    }
   });
 
   /* ---------------- LIVE PREVIEW MODAL ---------------- */
@@ -805,10 +1520,6 @@
   document.getElementById('liveCloseBtn').addEventListener('click', closeLiveModal);
   document.getElementById('liveBackdrop').addEventListener('click', closeLiveModal);
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !liveModal.hidden) closeLiveModal();
-  });
-
   document.querySelectorAll('.vp-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const mode = btn.getAttribute('data-vp');
@@ -829,7 +1540,7 @@
     btn.addEventListener('click', () => openLiveModal(btn.getAttribute('data-open-live')));
   });
 
-  /* ---------------- 05 · INTERACTIVE 2-COLUMN CALCULATOR WITH ANIMATED NUMBER ROLL ---------------- */
+  /* ---------------- 05 · CALCULATOR WITH ODOMETER ROLL ---------------- */
   const BASE_TYPES = {
     landing: { label: 'Сайт услуг / визитка', price: 2500, days: '1 день' },
     quiz: { label: 'Сайт с квизом / расчётом', price: 3500, days: '1–2 дня' },
@@ -876,25 +1587,13 @@
       const t = btn.getAttribute('data-tier');
       if (t === 'base') {
         calcType = 'landing';
-        setCheck('admin', false);
-        setCheck('calc', false);
-        setCheck('palette', false);
-        setCheck('domain', true);
-        setCheck('ultra', false);
+        setCheck('admin', false); setCheck('calc', false); setCheck('palette', false); setCheck('domain', true); setCheck('ultra', false);
       } else if (t === 'opt') {
         calcType = 'quiz';
-        setCheck('admin', true);
-        setCheck('calc', true);
-        setCheck('palette', true);
-        setCheck('domain', true);
-        setCheck('ultra', false);
+        setCheck('admin', true); setCheck('calc', true); setCheck('palette', true); setCheck('domain', true); setCheck('ultra', false);
       } else {
         calcType = 'flagship';
-        setCheck('admin', true);
-        setCheck('calc', true);
-        setCheck('palette', true);
-        setCheck('domain', true);
-        setCheck('ultra', true);
+        setCheck('admin', true); setCheck('calc', true); setCheck('palette', true); setCheck('domain', true); setCheck('ultra', true);
       }
       document.querySelectorAll('#calcTypes .calc-type-btn').forEach((b) => {
         b.classList.toggle('is-active', b.getAttribute('data-ctype') === calcType);
@@ -959,10 +1658,7 @@
     ].join('\n');
   }
 
-  document.getElementById('recBenchmarkBtn').addEventListener('click', () => {
-    openLiveModal(currentRecBenchmarkId);
-  });
-
+  document.getElementById('recBenchmarkBtn').addEventListener('click', () => openLiveModal(currentRecBenchmarkId));
   document.querySelectorAll('#calcTypes .calc-type-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('#calcTypes .calc-type-btn').forEach((b) => b.classList.remove('is-active'));
@@ -972,14 +1668,8 @@
       updateCalc();
     });
   });
-
-  document.querySelectorAll('#calcChecks input[type="checkbox"]').forEach((cb) => {
-    cb.addEventListener('change', updateCalc);
-  });
-
-  document.getElementById('copyCalcBtn').addEventListener('click', () => {
-    openMaxChannel(lastCalcSummary);
-  });
+  document.querySelectorAll('#calcChecks input[type="checkbox"]').forEach((cb) => cb.addEventListener('change', updateCalc));
+  document.getElementById('copyCalcBtn').addEventListener('click', () => openMaxChannel(lastCalcSummary));
 
   /* ---------------- 07 · COUPON & BRIEF TERMINAL ---------------- */
   const couponBanner = document.getElementById('couponBanner');
@@ -988,10 +1678,7 @@
   }
   couponBanner.addEventListener('click', triggerCoupon);
   couponBanner.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      triggerCoupon();
-    }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); triggerCoupon(); }
   });
 
   let briefNiche = 'Мебель / Кухни / Ремонт';
@@ -1010,9 +1697,7 @@
       .join('\n');
   }
 
-  function updateBrief() {
-    briefOutput.textContent = buildBriefText();
-  }
+  function updateBrief() { briefOutput.textContent = buildBriefText(); }
 
   document.querySelectorAll('#briefPresets .t-chip').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -1025,11 +1710,7 @@
 
   briefBiz.addEventListener('input', updateBrief);
   briefLink.addEventListener('input', updateBrief);
-
-  document.getElementById('sendBriefMax').addEventListener('click', () => {
-    openMaxChannel(buildBriefText());
-  });
-
+  document.getElementById('sendBriefMax').addEventListener('click', () => openMaxChannel(buildBriefText()));
   document.getElementById('sendBriefVk').addEventListener('click', async () => {
     await copyText(buildBriefText());
     showToast('Текст брифа скопирован — просто вставьте в диалог ВК!');
