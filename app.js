@@ -180,28 +180,29 @@
       }
     }
 
-    function spawnFestiveBurst(x, y) {
-      const cols = ['#BAFF29', '#38BDF8', '#FFFFFF', '#FF6B2B'];
-      for (let i = 0; i < 26; i++) {
-        const ang = (Math.PI * 2 * i) / 26 + Math.random() * 0.3;
-        const spd = 2.2 + Math.random() * 4.5;
+    function spawnFestiveBurst(x, y, count = 26) {
+      const cols = ['#BAFF29', '#38BDF8', '#FFFFFF', '#FF6B2B', '#FFD166'];
+      for (let i = 0; i < count; i++) {
+        const ang = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+        const spd = 1.8 + Math.random() * 4.2;
         sparkBurst.push({
           x, y,
           vx: Math.cos(ang) * spd,
-          vy: Math.sin(ang) * spd - 1.5,
-          r: Math.random() * 2.8 + 1.5,
+          vy: Math.sin(ang) * spd - 1.3,
+          r: Math.random() * 2.6 + 1.3,
           life: 1,
           col: cols[i % cols.length]
         });
       }
-      playSfx('success');
     }
+    window.__shiftBurst = spawnFestiveBurst;
 
     const brandHat = document.getElementById('brandMarkHatTrigger');
     if (brandHat) {
-      brandHat.addEventListener('click', (e) => {
+      brandHat.addEventListener('click', () => {
         const rect = brandHat.getBoundingClientRect();
         spawnFestiveBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        playSfx('success');
         brandHat.classList.remove('is-wiggle');
         void brandHat.offsetWidth;
         brandHat.classList.add('is-wiggle');
@@ -215,6 +216,7 @@
         e.stopPropagation();
         const rect = passHat.getBoundingClientRect();
         spawnFestiveBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        playSfx('success');
       });
     }
 
@@ -275,6 +277,110 @@
   }
   if (snowToggleBtn) snowToggleBtn.addEventListener('click', () => setSnow(!snowEnabled));
   if (mobileSnowBtn) mobileSnowBtn.addEventListener('click', () => setSnow(!snowEnabled));
+
+  /* ---------------- INTERACTIVE SIDE WINTER GARLANDS (ON/OFF + MUSICAL BULBS) ---------------- */
+  const garlandToggleBtn = document.getElementById('garlandToggleBtn');
+  const heroGarlandBtn = document.getElementById('heroGarlandBtn');
+  const mobileGarlandBtn = document.getElementById('mobileGarlandBtn');
+  const BULB_PALETTE = ['#FF4D6D', '#FFD166', '#38BDF8', '#BAFF29', '#FF8C42'];
+  const CHIME_NOTES = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+  let garlandLit = false;
+
+  function playBulbNote(freq) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    try {
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.055, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.36);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.38);
+    } catch {}
+  }
+
+  function playGarlandChime(turningOn) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const notes = turningOn ? [523.25, 659.25, 783.99, 1046.5] : [659.25, 440];
+    notes.forEach((f, idx) => {
+      window.setTimeout(() => playBulbNote(f), idx * 55);
+    });
+  }
+
+  function populateGarland(containerId, side) {
+    const box = document.getElementById(containerId);
+    if (!box) return;
+    const count = 11;
+    let html = '';
+    for (let i = 0; i < count; i++) {
+      const col = BULB_PALETTE[(i + (side === 'right' ? 2 : 0)) % BULB_PALETTE.length];
+      const topPct = 4 + i * 8.9;
+      const offsetX = i % 2 === 0 ? (side === 'left' ? 14 : 18) : (side === 'left' ? 24 : 8);
+      const twinkleDur = (2.1 + (i % 4) * 0.45).toFixed(2);
+      const twinkleDel = ((i * 0.27) % 1.8).toFixed(2);
+      const igniteDel = i * 42;
+      html += `
+        <button type="button" class="g-bulb" data-note="${i % CHIME_NOTES.length}"
+          style="top:${topPct.toFixed(1)}%; left:${offsetX}px; --bcol:${col}; --ignite-del:${igniteDel}ms; --tw-dur:${twinkleDur}s; --tw-del:${twinkleDel}s;"
+          aria-label="Новогодняя лампочка — нажми для звона">
+          <span class="g-bulb__cap" aria-hidden="true"></span>
+          <span class="g-bulb__glass" aria-hidden="true"></span>
+        </button>
+      `;
+    }
+    box.innerHTML = html;
+
+    box.querySelectorAll('.g-bulb').forEach((bulb) => {
+      bulb.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const noteIdx = Number(bulb.getAttribute('data-note') || 0);
+        playBulbNote(CHIME_NOTES[noteIdx]);
+        bulb.classList.remove('is-ping');
+        void bulb.offsetWidth;
+        bulb.classList.add('is-ping');
+        const r = bulb.getBoundingClientRect();
+        if (window.__shiftBurst) window.__shiftBurst(r.left + r.width / 2, r.top + r.height / 2, 12);
+      });
+    });
+  }
+
+  function setGarland(on) {
+    garlandLit = on;
+    document.body.classList.toggle('garland-on', on);
+    if (garlandToggleBtn) {
+      garlandToggleBtn.classList.toggle('is-on', on);
+      garlandToggleBtn.setAttribute('aria-pressed', String(on));
+      const lbl = garlandToggleBtn.querySelector('.garland-btn-lbl');
+      if (lbl) lbl.textContent = on ? 'Гирлянда ✓' : 'Гирлянда';
+    }
+    if (heroGarlandBtn) {
+      heroGarlandBtn.classList.toggle('is-on', on);
+      heroGarlandBtn.textContent = on ? '💡 ВЫКЛЮЧИТЬ ГИРЛЯНДУ' : '💡 ЗАЖЕЧЬ ГИРЛЯНДУ';
+    }
+    if (mobileGarlandBtn) {
+      mobileGarlandBtn.textContent = on ? '💡 Выключить гирлянду' : '💡 Зажечь гирлянду';
+    }
+    playGarlandChime(on);
+    if (on && window.__shiftBurst) {
+      window.__shiftBurst(26, 140, 14);
+      window.__shiftBurst(window.innerWidth - 26, 140, 14);
+      showToast('✨ Новогодние гирлянды зажглись! Кстати, на каждую лампочку можно нажимать 🎵');
+    } else if (!on) {
+      showToast('💡 Гирлянды выключены');
+    }
+  }
+
+  populateGarland('garlandBulbsLeft', 'left');
+  populateGarland('garlandBulbsRight', 'right');
+  if (garlandToggleBtn) garlandToggleBtn.addEventListener('click', () => setGarland(!garlandLit));
+  if (heroGarlandBtn) heroGarlandBtn.addEventListener('click', () => setGarland(!garlandLit));
+  if (mobileGarlandBtn) mobileGarlandBtn.addEventListener('click', () => setGarland(!garlandLit));
 
   /* ---------------- AMBIENT CURSOR GLOW + RIPPLE ---------------- */
   const cursorGlow = document.getElementById('cursorGlow');
@@ -936,6 +1042,10 @@
     document.getElementById('simLivePill').hidden = !document.getElementById('simModBadge').checked;
     document.getElementById('simTestAdminBtn').hidden = !document.getElementById('simModAdmin').checked;
     if (!document.getElementById('simModAdmin').checked) simAdminDrawer.hidden = true;
+    const tBlk = document.getElementById('simTimerBlock');
+    const rBlk = document.getElementById('simReviewsBlock');
+    if (tBlk) tBlk.hidden = !document.getElementById('simModTimer').checked;
+    if (rBlk) rBlk.hidden = !document.getElementById('simModReviews').checked;
 
     document.getElementById('simTestLeadBtn').textContent = document.getElementById('simModMax').checked
       ? 'Отправить расчёт в MAX →'
@@ -998,9 +1108,50 @@
     });
   });
 
-  ['simModCalc', 'simModBadge', 'simModAdmin', 'simModMax'].forEach((id) => {
-    document.getElementById(id).addEventListener('change', renderSim);
+  ['simModCalc', 'simModBadge', 'simModAdmin', 'simModMax', 'simModTimer', 'simModReviews'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('change', renderSim);
   });
+
+  // Live corner radius slider & block reorder shuffle inside Simulator 3.0
+  const simRadiusRange = document.getElementById('simRadiusRange');
+  const simRadiusVal = document.getElementById('simRadiusVal');
+  if (simRadiusRange && simSite) {
+    simRadiusRange.addEventListener('input', () => {
+      const r = Number(simRadiusRange.value);
+      simSite.style.setProperty('--sim-rad', `${r}px`);
+      const mood = r <= 8 ? 'Кибер-острые' : r >= 20 ? 'Мягкий премиум' : 'Баланс';
+      if (simRadiusVal) simRadiusVal.textContent = `${r}px · ${mood}`;
+    });
+  }
+
+  const simShuffleBlocksBtn = document.getElementById('simShuffleBlocksBtn');
+  const simBlocksStack = document.getElementById('simBlocksStack');
+  if (simShuffleBlocksBtn && simBlocksStack) {
+    simShuffleBlocksBtn.addEventListener('click', () => {
+      const first = simBlocksStack.firstElementChild;
+      if (first) {
+        simBlocksStack.appendChild(first);
+        simBlocksStack.classList.remove('is-reordered');
+        void simBlocksStack.offsetWidth;
+        simBlocksStack.classList.add('is-reordered');
+        flashSimToast('⇅ Порядок блоков на вашем будущем сайте обновлён вживую!');
+      }
+    });
+  }
+
+  // Live ticking promo timer inside simulator
+  let simSecLeft = 5 * 3600 + 42 * 60 + 19;
+  const simTimerOut = document.getElementById('simTimerOut');
+  if (simTimerOut) {
+    window.setInterval(() => {
+      simSecLeft = simSecLeft > 60 ? simSecLeft - 1 : 5 * 3600 + 59 * 60;
+      const hh = String(Math.floor(simSecLeft / 3600)).padStart(2, '0');
+      const mm = String(Math.floor((simSecLeft % 3600) / 60)).padStart(2, '0');
+      const ss = String(simSecLeft % 60).padStart(2, '0');
+      simTimerOut.textContent = `${hh}:${mm}:${ss}`;
+    }, 1000);
+  }
 
   document.querySelectorAll('.sim-vp-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -1204,6 +1355,146 @@
     });
   });
 
+  /* ---------------- 02.5 · CLIENT PLAYGROUND: 5-HOTSPOT ANATOMY + LEAD/PAYBACK DESK ---------------- */
+  const ANATOMY_PINS = [
+    {
+      badge: 'МЕХАНИКА 01 / ПЕРВЫЙ ЭКРАН',
+      lift: '+35% удержание',
+      title: 'Моментальный старт за 0.3 сек + понятный оффер',
+      desc: 'Человек из 2ГИС или Яндекса за 3 секунды видит чем вы лучше, честный порядок цен и кнопку действия — без зависаний и тяжёлых скриптов Тильды.'
+    },
+    {
+      badge: 'МЕХАНИКА 02 / УМНЫЙ КАЛЬКУЛЯТОР',
+      lift: '+45% к заявкам',
+      title: 'Интерактивный расчёт вместо пустого «Оставьте номер»',
+      desc: 'Клиенту интересно самому покликать параметры и узнать цену сразу. Он оставляет уже прогретую заявку с конкретным бюджетом — менеджеру не нужно гадать.'
+    },
+    {
+      badge: 'МЕХАНИКА 03 / ЖИВОЙ ШОУРУМ И ФОТО',
+      lift: '+40% доверия',
+      title: 'Точки на фото, реальные кейсы и смена палитр',
+      desc: 'Вместо шаблонных картинок с интернета — интерактивный шоурум с вашими работами, ценами и живым переключением сцен прямо с телефона.'
+    },
+    {
+      badge: 'МЕХАНИКА 04 / ЗАЯВКА В 1 КЛИК В MAX И ВК',
+      lift: '+30% конверсии',
+      title: 'Готовая анкета улетает прямо вам в мессенджер',
+      desc: 'Без платных CRM и потерянных писем: клиент жмёт кнопку — все выбранные услуги и расчёт сразу подставляются в сообщение вам в MAX или ВКонтакте.'
+    },
+    {
+      badge: 'МЕХАНИКА 05 / ПИН-АДМИНКА С ТЕЛЕФОНА',
+      lift: '0 ₽ на правки',
+      title: 'Меняйте цены, товары и контакты сами за 1 минуту',
+      desc: 'Вводите свой личный ПИН-код прямо на сайте с телефона — обновляете прайс или фото и сохраняете. Не нужно платить программисту за каждую мелочь.'
+    }
+  ];
+
+  const visitedPins = new Set([0]);
+  const anatomyUnlock = document.getElementById('anatomyUnlock');
+
+  document.querySelectorAll('#anatomyStage .hs-pin').forEach((pinBtn) => {
+    pinBtn.addEventListener('click', () => {
+      const idx = Number(pinBtn.getAttribute('data-pin') || 0);
+      const data = ANATOMY_PINS[idx];
+      if (!data) return;
+
+      const wasDone = visitedPins.size === ANATOMY_PINS.length;
+      visitedPins.add(idx);
+
+      document.querySelectorAll('#anatomyStage .hs-pin').forEach((b) => {
+        const bIdx = Number(b.getAttribute('data-pin'));
+        b.classList.toggle('is-active', bIdx === idx);
+        if (visitedPins.has(bIdx)) b.classList.add('is-visited');
+      });
+      document.querySelectorAll('#anatomyStage .am-zone').forEach((z) => {
+        z.classList.toggle('is-active', Number(z.getAttribute('data-zone')) === idx);
+      });
+
+      document.getElementById('anatomyBadge').textContent = data.badge;
+      document.getElementById('anatomyLift').textContent = data.lift;
+      document.getElementById('anatomyTitle').textContent = data.title;
+      document.getElementById('anatomyDesc').textContent = data.desc;
+      document.getElementById('anatomyCount').textContent = `${visitedPins.size} / ${ANATOMY_PINS.length}`;
+      document.getElementById('anatomyBar').style.width = `${(visitedPins.size / ANATOMY_PINS.length) * 100}%`;
+
+      if (!wasDone && visitedPins.size === ANATOMY_PINS.length && anatomyUnlock) {
+        anatomyUnlock.hidden = false;
+        playSfx('success');
+        const r = pinBtn.getBoundingClientRect();
+        if (window.__shiftBurst) window.__shiftBurst(r.left + 16, r.top + 16, 28);
+        showToast('🎁 Все 5 продающих механик изучены! Скидка на домен .ru разблокирована!');
+      }
+    });
+  });
+
+  // Live Lead & Payback Control Desk
+  const pfVisitsEl = document.getElementById('pfVisits');
+  const pfCheckEl = document.getElementById('pfCheck');
+  const pfRingFill = document.getElementById('pfRingFill');
+  const pfState = { calc: true, speed: true, max: true };
+
+  function updateProfitDesk() {
+    if (!pfVisitsEl || !pfCheckEl) return;
+    const visits = Number(pfVisitsEl.value);
+    const check = Number(pfCheckEl.value);
+
+    let mult = 1;
+    if (pfState.calc) mult *= 1.45;
+    if (pfState.speed) mult *= 1.35;
+    if (pfState.max) mult *= 1.3;
+
+    const conv = Math.min(9.8, 2.4 * mult);
+    const leads = Math.max(3, Math.round((visits * conv) / 100));
+    const deals = Math.max(1, Math.round(leads * 0.3));
+    const revenue = deals * check;
+    const siteCost = 6000;
+    const clientsToPayback = Math.max(1, Math.ceil(siteCost / check));
+    const daysToPayback = Math.max(1, Math.round((siteCost / Math.max(1, revenue)) * 30));
+
+    document.getElementById('pfVisitsVal').textContent = `${visits.toLocaleString('ru-RU')} чел.`;
+    document.getElementById('pfCheckVal').textContent = `${check.toLocaleString('ru-RU')} ₽`;
+    document.getElementById('pfConvVal').textContent = `${conv.toFixed(1)}%`;
+    document.getElementById('pfLeadsOut').textContent = `${leads} шт`;
+    document.getElementById('pfRevOut').textContent = `${revenue.toLocaleString('ru-RU')} ₽`;
+    document.getElementById('pfPaybackOut').textContent =
+      clientsToPayback === 1
+        ? `С 1-го клиента (~${daysToPayback} дн.)`
+        : `${clientsToPayback} клиента (~${daysToPayback} дн.)`;
+
+    if (pfRingFill) {
+      const circ = 289.03;
+      const pct = Math.min(1, conv / 9.8);
+      pfRingFill.style.strokeDashoffset = (circ * (1 - pct)).toFixed(1);
+    }
+  }
+
+  if (pfVisitsEl && pfCheckEl) {
+    pfVisitsEl.addEventListener('input', updateProfitDesk);
+    pfCheckEl.addEventListener('input', updateProfitDesk);
+    document.querySelectorAll('#profitDesk .led-switch').forEach((sw) => {
+      sw.addEventListener('click', () => {
+        const key = sw.getAttribute('data-boost');
+        pfState[key] = !pfState[key];
+        sw.classList.toggle('is-on', pfState[key]);
+        sw.setAttribute('aria-pressed', String(pfState[key]));
+        playSfx('pop');
+        updateProfitDesk();
+      });
+    });
+
+    document.getElementById('pfSendBtn').addEventListener('click', () => {
+      const msg = [
+        'Здравствуйте! Посчитал окупаемость на пульте SHIFT STUDIO:',
+        `• Посетителей в мес: ${document.getElementById('pfVisitsVal').textContent}`,
+        `• Средний чек: ${document.getElementById('pfCheckVal').textContent}`,
+        `• Прогноз: ${document.getElementById('pfLeadsOut').textContent} заявок/мес (конверсия ${document.getElementById('pfConvVal').textContent})`,
+        'Хочу получить бесплатный живой пробник за 0 ₽!'
+      ].join('\n');
+      openMaxChannel(msg);
+    });
+    updateProfitDesk();
+  }
+
   /* ---------------- 03 · LASER COMPARATOR + 3-YEAR ROI SAVINGS TRACKER ---------------- */
   const compareShell = document.getElementById('compareShell');
   const compareBefore = document.getElementById('compareBefore');
@@ -1338,6 +1629,12 @@
       keywords: `${c.title} ${c.niche} ${c.id} live кейс`,
       action: () => openLiveModal(c.id)
     })),
+    {
+      title: 'Зажечь / выключить новогодние гирлянды по бокам 💡',
+      meta: 'Клавиша G',
+      keywords: 'гирлянда герлянда огни новый год garland lights',
+      action: () => setGarland(!garlandLit)
+    },
     {
       title: 'Включить / выключить X-RAY инспектор кода',
       meta: 'Клавиша X',
@@ -1490,6 +1787,14 @@
       !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName || '')
     ) {
       setXray(!xrayActive);
+      return;
+    }
+    if (
+      e.key.toLowerCase() === 'g' &&
+      !e.ctrlKey && !e.metaKey && !e.altKey &&
+      !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName || '')
+    ) {
+      setGarland(!garlandLit);
     }
   });
 
@@ -1671,15 +1976,117 @@
   document.querySelectorAll('#calcChecks input[type="checkbox"]').forEach((cb) => cb.addEventListener('change', updateCalc));
   document.getElementById('copyCalcBtn').addEventListener('click', () => openMaxChannel(lastCalcSummary));
 
-  /* ---------------- 07 · COUPON & BRIEF TERMINAL ---------------- */
-  const couponBanner = document.getElementById('couponBanner');
-  function triggerCoupon() {
-    openMaxChannel('Здравствуйте! Промокод SHIFT-0₽ — хочу получить бесплатный живой пробник сайта под свой бизнес.');
+  /* ---------------- 08 · INTERACTIVE CANVAS SCRATCH-OFF BONUS CARD & BRIEF TERMINAL ---------------- */
+  const scratchCanvas = document.getElementById('scratchCanvas');
+  const scratchPctText = document.getElementById('scratchPctText');
+  const scratchRevealAllBtn = document.getElementById('scratchRevealAllBtn');
+  const scratchClaimBtn = document.getElementById('scratchClaimBtn');
+  let scratchDone = false;
+
+  if (scratchCanvas) {
+    const scCtx = scratchCanvas.getContext('2d', { willReadFrequently: true });
+    const scW = scratchCanvas.width;
+    const scH = scratchCanvas.height;
+    let scratching = false;
+    let scratchSteps = 0;
+
+    function paintScratchFoil() {
+      scCtx.globalCompositeOperation = 'source-over';
+      const grad = scCtx.createLinearGradient(0, 0, scW, scH);
+      grad.addColorStop(0, '#2B3548');
+      grad.addColorStop(0.45, '#4A576E');
+      grad.addColorStop(0.55, '#64748B');
+      grad.addColorStop(1, '#1E2636');
+      scCtx.fillStyle = grad;
+      scCtx.fillRect(0, 0, scW, scH);
+
+      scCtx.strokeStyle = 'rgba(255,255,255,0.08)';
+      scCtx.lineWidth = 2;
+      for (let x = -scH; x < scW + scH; x += 14) {
+        scCtx.beginPath();
+        scCtx.moveTo(x, 0);
+        scCtx.lineTo(x + scH, scH);
+        scCtx.stroke();
+      }
+
+      scCtx.fillStyle = '#E2E8F0';
+      scCtx.font = '800 13px "JetBrains Mono", monospace';
+      scCtx.textAlign = 'center';
+      scCtx.fillText('✦ СОТРИ МЕНЯ МЫШКОЙ / ПАЛЬЦЕМ ✦', scW / 2, scH / 2 - 4);
+      scCtx.fillStyle = '#BAFF29';
+      scCtx.font = '700 11px "JetBrains Mono", monospace';
+      scCtx.fillText('ВНУТРИ ГАРАНТИРОВАННЫЙ БОНУС', scW / 2, scH / 2 + 18);
+    }
+
+    function revealScratchCompletely() {
+      if (scratchDone) return;
+      scratchDone = true;
+      scratchCanvas.classList.add('is-cleared');
+      if (scratchPctText) scratchPctText.textContent = '✓ Бонус открыт: 100%';
+      if (scratchRevealAllBtn) scratchRevealAllBtn.hidden = true;
+      if (scratchClaimBtn) scratchClaimBtn.hidden = false;
+      playSfx('success');
+      const r = scratchCanvas.getBoundingClientRect();
+      if (window.__shiftBurst) window.__shiftBurst(r.left + r.width / 2, r.top + r.height / 2, 30);
+      showToast('🎉 Бонус открыт: бесплатный пробник 0 ₽ + настройка домена .ru в подарок!');
+    }
+
+    function measureScratchPct() {
+      try {
+        const pixels = scCtx.getImageData(0, 0, scW, scH).data;
+        let cleared = 0;
+        let total = 0;
+        for (let i = 3; i < pixels.length; i += 64) {
+          total++;
+          if (pixels[i] < 40) cleared++;
+        }
+        const pct = Math.min(100, Math.round((cleared / Math.max(1, total)) * 100));
+        if (scratchPctText && !scratchDone) scratchPctText.textContent = `Стёрто: ${pct}%`;
+        if (pct >= 40) revealScratchCompletely();
+      } catch {}
+    }
+
+    function scratchAt(e) {
+      if (scratchDone) return;
+      const rect = scratchCanvas.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * scW;
+      const y = ((e.clientY - rect.top) / rect.height) * scH;
+      scCtx.globalCompositeOperation = 'destination-out';
+      scCtx.beginPath();
+      scCtx.arc(x, y, 22, 0, Math.PI * 2);
+      scCtx.fill();
+
+      scratchSteps++;
+      if (scratchSteps % 5 === 0) {
+        measureScratchPct();
+        if (window.__shiftBurst) window.__shiftBurst(e.clientX, e.clientY, 3);
+      }
+    }
+
+    scratchCanvas.addEventListener('pointerdown', (e) => {
+      scratching = true;
+      scratchCanvas.setPointerCapture(e.pointerId);
+      scratchAt(e);
+    });
+    scratchCanvas.addEventListener('pointermove', (e) => {
+      if (scratching) scratchAt(e);
+    });
+    scratchCanvas.addEventListener('pointerup', () => {
+      if (scratching) {
+        scratching = false;
+        measureScratchPct();
+      }
+    });
+    scratchCanvas.addEventListener('pointercancel', () => { scratching = false; });
+
+    if (scratchRevealAllBtn) scratchRevealAllBtn.addEventListener('click', revealScratchCompletely);
+    if (scratchClaimBtn) {
+      scratchClaimBtn.addEventListener('click', () => {
+        openMaxChannel('Здравствуйте! Стёр скретч-карту SHIFT-0₽ + .RU на сайте SHIFT STUDIO — хочу бесплатный пробник за 0 ₽ и подключение домена .ru в подарок!');
+      });
+    }
+    paintScratchFoil();
   }
-  couponBanner.addEventListener('click', triggerCoupon);
-  couponBanner.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); triggerCoupon(); }
-  });
 
   let briefNiche = 'Мебель / Кухни / Ремонт';
   const briefBiz = document.getElementById('briefBiz');

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306080B'/%3E%3Cpath d='M16 44L32 16L48 44H37L32 34.5L27 44H16Z' fill='%23BAFF29'/%3E%3Ccircle cx='32' cy='48' r='3.5' fill='%2338BDF8'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <!-- AMBIENT CURSOR GLOW, SNOW CANVAS & X-RAY SCAN BEAM -->
@@ -18,15 +18,32 @@
   <div class="xray-grid-overlay" aria-hidden="true"></div>
   <div class="xray-scan-beam" id="xrayScanBeam" aria-hidden="true"></div>
 
+  <!-- INTERACTIVE SIDE WINTER GARLANDS (LEFT & RIGHT) -->
+  <aside class="garland-side garland-side--left" id="garlandLeft" aria-label="Левая новогодняя гирлянда">
+    <svg class="garland-wire" viewBox="0 0 46 900" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M 10 0 Q 28 75 12 150 T 14 300 T 12 450 T 14 600 T 12 750 T 14 900" fill="none" stroke="rgba(42, 74, 58, 0.9)" stroke-width="4" stroke-linecap="round"/>
+      <path d="M 10 0 Q 28 75 12 150 T 14 300 T 12 450 T 14 600 T 12 750 T 14 900" fill="none" stroke="rgba(186, 255, 41, 0.16)" stroke-width="1.2" stroke-dasharray="3 9"/>
+    </svg>
+    <div class="garland-bulbs" id="garlandBulbsLeft"></div>
+  </aside>
+
+  <aside class="garland-side garland-side--right" id="garlandRight" aria-label="Правая новогодняя гирлянда">
+    <svg class="garland-wire" viewBox="0 0 46 900" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M 36 0 Q 18 75 34 150 T 32 300 T 34 450 T 32 600 T 34 750 T 32 900" fill="none" stroke="rgba(42, 74, 58, 0.9)" stroke-width="4" stroke-linecap="round"/>
+      <path d="M 36 0 Q 18 75 34 150 T 32 300 T 34 450 T 32 600 T 34 750 T 32 900" fill="none" stroke="rgba(56, 189, 248, 0.18)" stroke-width="1.2" stroke-dasharray="3 9"/>
+    </svg>
+    <div class="garland-bulbs" id="garlandBulbsRight"></div>
+  </aside>
+
   <!-- FLOATING CHAPTER WAYFINDER RAIL (DESKTOP) -->
   <nav class="chapter-rail mono" id="chapterRail" aria-label="Разделы страницы">
     <a href="#top" class="cr-dot is-active" data-sec="heroSection"><span>00</span><em>Старт</em></a>
     <a href="#live-builder" class="cr-dot" data-sec="live-builder"><span>01</span><em>Симулятор</em></a>
     <a href="#cases" class="cr-dot" data-sec="cases"><span>02</span><em>Кейсы</em></a>
-    <a href="#compare" class="cr-dot" data-sec="compare"><span>03</span><em>vs Тильда</em></a>
-    <a href="#pricing" class="cr-dot" data-sec="pricing"><span>04</span><em>Тарифы</em></a>
-    <a href="#calculator" class="cr-dot" data-sec="calculator"><span>05</span><em>Расчёт</em></a>
-    <a href="#process" class="cr-dot" data-sec="process"><span>06</span><em>Процесс</em></a>
+    <a href="#playground" class="cr-dot" data-sec="playground"><span>03</span><em>Пульт</em></a>
+    <a href="#compare" class="cr-dot" data-sec="compare"><span>04</span><em>vs Тильда</em></a>
+    <a href="#pricing" class="cr-dot" data-sec="pricing"><span>05</span><em>Тарифы</em></a>
+    <a href="#calculator" class="cr-dot" data-sec="calculator"><span>06</span><em>Расчёт</em></a>
     <a href="#brief" class="cr-dot" data-sec="brief"><span>07</span><em>Бриф</em></a>
   </nav>
 
@@ -62,6 +79,12 @@
       </nav>
 
       <div class="header__actions">
+        <!-- WINTER SIDE GARLANDS ON/OFF SWITCH -->
+        <button type="button" class="nav-tool-btn nav-tool-btn--garland mono" id="garlandToggleBtn" aria-pressed="false" title="Зажечь или выключить новогодние гирлянды по бокам (клавиша G)">
+          <span class="garland-btn-ico" aria-hidden="true">💡</span>
+          <span class="garland-btn-lbl">Гирлянда</span>
+        </button>
+
         <!-- X-RAY ENGINEER INSPECTOR TOGGLE -->
         <button type="button" class="nav-tool-btn mono" id="xrayToggleBtn" aria-pressed="false" title="Включить рентген чистого кода (клавиша X)">
           <span class="tool-dot" aria-hidden="true"></span>X-RAY
@@ -116,6 +139,7 @@
         <a href="#brief">Бесплатный пробник 0 ₽</a>
         <a href="#faq">Частые вопросы</a>
         <div class="mobile-menu__tools">
+          <button type="button" class="btn btn--ghost btn--sm" id="mobileGarlandBtn">💡 Зажечь гирлянду</button>
           <button type="button" class="btn btn--ghost btn--sm" id="mobileXrayBtn">⚡ X-RAY</button>
           <button type="button" class="btn btn--ghost btn--sm" id="mobileCmdBtn">⌘K Меню</button>
           <button type="button" class="btn btn--ghost btn--sm" id="mobileSnowBtn">❄ Снег</button>
@@ -247,6 +271,7 @@
 
             <div class="pass-controls">
               <button type="button" class="shake-btn mono" id="shakePassBtn">↻ ВСТРЯХНУТЬ БЕЙДЖ</button>
+              <button type="button" class="shake-btn shake-btn--garland mono" id="heroGarlandBtn">💡 ЗАЖЕЧЬ ГИРЛЯНДУ</button>
               <button type="button" class="shake-btn shake-btn--ice mono" id="heroXrayBtn">⚡ X-RAY КОДА</button>
             </div>
           </div>
@@ -349,7 +374,7 @@
             </div>
 
             <div class="b-field">
-              <span class="b-label mono">04 / МОДУЛИ ВНУТРИ ПРЕВЬЮ</span>
+              <span class="b-label mono">04 / МОДУЛИ И КОНСТРУКТОР БЛОКОВ (ДВИГАЙТЕ ↑↓)</span>
               <div class="b-toggles">
                 <label class="b-toggle">
                   <input type="checkbox" id="simModCalc" checked />
@@ -367,6 +392,26 @@
                   <input type="checkbox" id="simModMax" checked />
                   <span>Заявка сразу в MAX</span>
                 </label>
+                <label class="b-toggle">
+                  <input type="checkbox" id="simModTimer" checked />
+                  <span>Таймер акции 24ч</span>
+                </label>
+                <label class="b-toggle">
+                  <input type="checkbox" id="simModReviews" checked />
+                  <span>Блок отзывов 5★</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="b-field">
+              <div class="b-radius-head">
+                <label for="simRadiusRange" class="mono">05 / СКРУГЛЕНИЕ ИНТЕРФЕЙСА</label>
+                <strong class="mono" id="simRadiusVal">14px · Баланс</strong>
+              </div>
+              <input type="range" id="simRadiusRange" class="b-range" min="4" max="24" step="2" value="14" />
+              <div class="b-order-row" id="simOrderControls">
+                <span class="mono">ПОРЯДОК БЛОКОВ:</span>
+                <button type="button" class="b-order-btn mono" id="simShuffleBlocksBtn">⇅ Поменять местами</button>
               </div>
             </div>
 
@@ -404,17 +449,32 @@
                   <p id="simSubOut">Выберите задачу ниже — покажем цену сразу, без скрытых накруток на месте.</p>
                 </div>
 
-                <!-- Interactive mini calculator inside simulated site -->
-                <div class="sim-site__calc" id="simCalcBlock">
-                  <div class="sim-calc-head">
-                    <span class="mono">ОНЛАЙН-РАСЧЁТ</span>
-                    <strong id="simCalcPriceOut">3 200 ₽</strong>
+                <!-- REORDERABLE STACKABLE LIVE BLOCKS INSIDE PREVIEW -->
+                <div class="sim-blocks-stack" id="simBlocksStack">
+                  <!-- Interactive mini calculator inside simulated site -->
+                  <div class="sim-site__calc" id="simCalcBlock" data-block="calc">
+                    <div class="sim-calc-head">
+                      <span class="mono">ОНЛАЙН-РАСЧЁТ</span>
+                      <strong id="simCalcPriceOut">3 200 ₽</strong>
+                    </div>
+                    <div class="sim-calc-opts" id="simCalcOpts"></div>
+                    <div class="sim-calc-slider-row">
+                      <span id="simRangeLabel">Класс авто</span>
+                      <input type="range" id="simRangeInput" min="1" max="3" value="1" />
+                      <strong class="mono" id="simRangeVal">Седан</strong>
+                    </div>
                   </div>
-                  <div class="sim-calc-opts" id="simCalcOpts"></div>
-                  <div class="sim-calc-slider-row">
-                    <span id="simRangeLabel">Класс авто</span>
-                    <input type="range" id="simRangeInput" min="1" max="3" value="1" />
-                    <strong class="mono" id="simRangeVal">Седан</strong>
+
+                  <!-- Live Promo Countdown inside simulated site -->
+                  <div class="sim-promo-strip" id="simTimerBlock" data-block="timer">
+                    <span>🔥 Акция недели: скидка 10% при расчёте с сайта</span>
+                    <strong class="mono" id="simTimerOut">05:42:19</strong>
+                  </div>
+
+                  <!-- Verified Reviews Strip inside simulated site -->
+                  <div class="sim-reviews-strip" id="simReviewsBlock" data-block="reviews">
+                    <span class="sim-stars">★★★★★ 5.0</span>
+                    <span>Яндекс.Карты и 2ГИС · 148 живых отзывов клиентов</span>
                   </div>
                 </div>
 
@@ -476,8 +536,174 @@
       </div>
     </section>
 
-    <!-- 03 · INTERACTIVE BEFORE/AFTER LASER COMPARATOR + LIVE 3-YEAR SAVINGS TRACKER -->
-    <section class="section section--elev" id="compare" data-xray="BENCHMARK // DRAGGABLE LASER SPLIT + ROI ENGINE">
+    <!-- 02.5 · INTERACTIVE CLIENT PLAYGROUND: 5-HOTSPOT ANATOMY INSPECTOR + LIVE LEAD & PAYBACK DESK -->
+    <section class="section section--elev" id="playground" data-xray="PLAYGROUND // HOTSPOT INSPECTOR + LIVE LEAD CONTROL DESK">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker mono">03 · ИНТЕРАКТИВНАЯ ПЕСОЧНИЦА ДЛЯ КЛИЕНТА</span>
+          <h2>Пощупайте, из чего состоит продающий сайт — и посчитайте свои заявки</h2>
+          <p>Нажмите на пульсирующие точки <strong>«+»</strong> на макете слева, чтобы вскрыть все 5 продающих механик, а справа покрутите пульт окупаемости под свой бизнес.</p>
+        </div>
+
+        <div class="playground-grid">
+          <!-- LEFT: INTERACTIVE 5-HOTSPOT WEBSITE ANATOMY INSPECTOR -->
+          <div class="anatomy-card spotlight-card reveal">
+            <div class="anatomy-head">
+              <div>
+                <span class="mono anatomy-kicker">АНАТОМИЯ КОНВЕРСИИ · НАЖМИТЕ НА ТОЧКИ +</span>
+                <h3>Разберите продающий сайт по слоям</h3>
+              </div>
+              <div class="anatomy-progress mono">
+                <span id="anatomyCount">1 / 5</span>
+                <div class="anatomy-progress__bar"><i id="anatomyBar" style="width:20%"></i></div>
+              </div>
+            </div>
+
+            <div class="anatomy-stage" id="anatomyStage">
+              <!-- Stylized live device wireframe with 5 interactive pulsing hotspots -->
+              <div class="anatomy-mock">
+                <div class="am-top">
+                  <i class="am-logo"></i>
+                  <span class="am-pill mono">● 0.3s PURE CODE</span>
+                </div>
+                <div class="am-zone am-zone--hero is-active" data-zone="0">
+                  <div class="am-line am-line--lg"></div>
+                  <div class="am-line am-line--md"></div>
+                  <div class="am-cta-pill"></div>
+                </div>
+                <div class="am-row">
+                  <div class="am-zone am-zone--calc" data-zone="1">
+                    <span class="mono">КАЛЬКУЛЯТОР</span>
+                    <div class="am-bars"><i></i><i></i><i></i></div>
+                  </div>
+                  <div class="am-zone am-zone--showroom" data-zone="2">
+                    <span class="mono">ШОУРУМ / ФОТО</span>
+                    <div class="am-grid"><i></i><i></i><i></i><i></i></div>
+                  </div>
+                </div>
+                <div class="am-row am-row--foot">
+                  <div class="am-zone am-zone--max" data-zone="3">
+                    <span class="mono">MAX / ВК ЗАЯВКА</span>
+                  </div>
+                  <div class="am-zone am-zone--admin" data-zone="4">
+                    <span class="mono">⚙ ПИН-АДМИНКА</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 5 Interactive Pulsing Hotspot Pins -->
+              <button type="button" class="hs-pin is-active is-visited" data-pin="0" style="top:24%; left:34%;" aria-label="Точка 1: Мгновенный первый экран">+</button>
+              <button type="button" class="hs-pin" data-pin="1" style="top:54%; left:26%;" aria-label="Точка 2: Калькулятор цены">+</button>
+              <button type="button" class="hs-pin" data-pin="2" style="top:54%; left:72%;" aria-label="Точка 3: Интерактивный шоурум">+</button>
+              <button type="button" class="hs-pin" data-pin="3" style="top:84%; left:30%;" aria-label="Точка 4: Заявка в MAX за 1 клик">+</button>
+              <button type="button" class="hs-pin" data-pin="4" style="top:84%; left:76%;" aria-label="Точка 5: ПИН-админка с телефона">+</button>
+            </div>
+
+            <div class="anatomy-inspector" id="anatomyInspector">
+              <div class="anatomy-inspector__top">
+                <span class="mono" id="anatomyBadge">МЕХАНИКА 01 / ПЕРВЫЙ ЭКРАН</span>
+                <strong class="mono anatomy-lift" id="anatomyLift">+35% удержание</strong>
+              </div>
+              <h4 id="anatomyTitle">Моментальный старт за 0.3 сек + понятный оффер</h4>
+              <p id="anatomyDesc">Человек из 2ГИС или Яндекса за 3 секунды видит чем вы лучше, честный порядок цен и кнопку действия — без зависаний и тяжёлых скриптов Тильды.</p>
+              <div class="anatomy-unlock mono" id="anatomyUnlock" hidden>
+                🎁 Все 5 механик изучены! Нажмите ниже — закрепим бонус «Подключение .ru бесплатно» в вашей заявке!
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: LIVE LEAD & PAYBACK CONTROL DESK -->
+          <div class="profit-card spotlight-card reveal" id="profitDesk">
+            <div class="profit-head">
+              <span class="mono anatomy-kicker">ПУЛЬТ РОСТА ЗАЯВОК И ОКУПАЕМОСТИ</span>
+              <h3>Прикиньте, за сколько дней окупится ваш сайт</h3>
+            </div>
+
+            <div class="profit-sliders">
+              <div class="p-slider-row">
+                <div class="p-slider-meta">
+                  <label for="pfVisits">Посетителей в месяц (2ГИС, ВК, реклама)</label>
+                  <strong class="mono" id="pfVisitsVal">600 чел.</strong>
+                </div>
+                <input type="range" id="pfVisits" min="150" max="3000" step="50" value="600" />
+              </div>
+
+              <div class="p-slider-row">
+                <div class="p-slider-meta">
+                  <label for="pfCheck">Ваш средний чек</label>
+                  <strong class="mono" id="pfCheckVal">12 000 ₽</strong>
+                </div>
+                <input type="range" id="pfCheck" min="2000" max="150000" step="1000" value="12000" />
+              </div>
+            </div>
+
+            <!-- Tactile Glowing LED Feature Switches -->
+            <div class="profit-switches">
+              <span class="mono p-sw-label">ВКЛЮЧИТЕ ФИШКИ САЙТА (ПОКЛИКАЙТЕ):</span>
+              <div class="p-sw-grid">
+                <button type="button" class="led-switch is-on" data-boost="calc" aria-pressed="true">
+                  <span class="led-dot" aria-hidden="true"></span>
+                  <span>
+                    <strong>Калькулятор цены</strong>
+                    <small>+45% к заявкам</small>
+                  </span>
+                </button>
+                <button type="button" class="led-switch is-on" data-boost="speed" aria-pressed="true">
+                  <span class="led-dot" aria-hidden="true"></span>
+                  <span>
+                    <strong>Загрузка 0.3 сек</strong>
+                    <small>+35% трафика</small>
+                  </span>
+                </button>
+                <button type="button" class="led-switch is-on" data-boost="max" aria-pressed="true">
+                  <span class="led-dot" aria-hidden="true"></span>
+                  <span>
+                    <strong>Заявка в MAX</strong>
+                    <small>+30% конверсии</small>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Live SVG Gauge + Dynamic KPI Readouts -->
+            <div class="profit-output">
+              <div class="profit-ring">
+                <svg viewBox="0 0 110 110" width="108" height="108" aria-hidden="true">
+                  <circle cx="55" cy="55" r="46" class="p-ring-bg"></circle>
+                  <circle cx="55" cy="55" r="46" class="p-ring-fill" id="pfRingFill"></circle>
+                </svg>
+                <div class="profit-ring__val">
+                  <strong class="mono" id="pfConvVal">6.4%</strong>
+                  <span>конверсия</span>
+                </div>
+              </div>
+
+              <div class="profit-kpis">
+                <div class="p-kpi">
+                  <span>Заявок в месяц</span>
+                  <strong class="mono" id="pfLeadsOut">38 шт</strong>
+                </div>
+                <div class="p-kpi">
+                  <span>Потенциал выручки</span>
+                  <strong class="mono text-accent" id="pfRevOut">136 800 ₽</strong>
+                </div>
+                <div class="p-kpi p-kpi--wide">
+                  <span>Срок окупаемости сайта (6 000 ₽)</span>
+                  <strong class="mono" id="pfPaybackOut">С 1-го клиента (~2 дня)</strong>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn--accent btn--full ripple-btn" id="pfSendBtn">
+              Хочу такой результат — сделать пробник 0 ₽ →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · INTERACTIVE BEFORE/AFTER LASER COMPARATOR + LIVE 3-YEAR SAVINGS TRACKER -->
+    <section class="section section--dark" id="compare" data-xray="BENCHMARK // DRAGGABLE LASER SPLIT + ROI ENGINE">
       <div class="container">
         <div class="section-head section-head--center reveal">
           <span class="kicker mono">03 · ПОЧЕМУ БЕЗ ТИЛЬДЫ И КОНСТРУКТОРОВ</span>
@@ -613,8 +839,8 @@
       </div>
     </section>
 
-    <!-- 04 · TRANSPARENT 3-TIER PRICING -->
-    <section class="section section--dark" id="pricing" data-xray="PRICING // 3 TIERS · 0₽ PROTOTYPE GUARANTEE">
+    <!-- 05 · TRANSPARENT 3-TIER PRICING -->
+    <section class="section section--elev" id="pricing" data-xray="PRICING // 3 TIERS · 0₽ PROTOTYPE GUARANTEE">
       <div class="container">
         <div class="section-head section-head--center reveal">
           <span class="kicker mono">04 · ЧЕСТНЫЕ ТАРИФЫ БЕЗ ПЕРЕПЛАТ</span>
@@ -738,8 +964,8 @@
       </div>
     </section>
 
-    <!-- 05 · INTERACTIVE 2-COLUMN SCOPE & BUDGET CALCULATOR -->
-    <section class="section section--elev" id="calculator" data-xray="CONFIGURATOR // REALTIME ODOMETER CALCULATOR">
+    <!-- 06 · INTERACTIVE 2-COLUMN SCOPE & BUDGET CALCULATOR -->
+    <section class="section section--dark" id="calculator" data-xray="CONFIGURATOR // REALTIME ODOMETER CALCULATOR">
       <div class="container">
         <div class="section-head reveal">
           <span class="kicker mono">05 · ИНТЕРАКТИВНЫЙ КОНФИГУРАТОР</span>
@@ -863,8 +1089,8 @@
       </div>
     </section>
 
-    <!-- 06 · BENTO TRUST + INTERACTIVE STEP ROADMAP -->
-    <section class="section section--dark" id="process" data-xray="WORKFLOW // 4-STAGE ZERO-RISK PIPELINE">
+    <!-- 07 · BENTO TRUST + INTERACTIVE STEP ROADMAP -->
+    <section class="section section--elev" id="process" data-xray="WORKFLOW // 4-STAGE ZERO-RISK PIPELINE">
       <div class="container">
         <div class="section-head reveal">
           <span class="kicker mono">06 · ПОДХОД И ПРОЦЕСС</span>
@@ -923,19 +1149,29 @@
       </div>
     </section>
 
-    <!-- 07 · COUPON TICKET + INTERACTIVE BRIEF TERMINAL -->
-    <section class="section section--elev" id="brief" data-xray="TERMINAL // INSTANT BRIEF DISPATCHER">
+    <!-- 08 · SCRATCH BONUS CARD + INTERACTIVE BRIEF TERMINAL -->
+    <section class="section section--dark" id="brief" data-xray="TERMINAL // SCRATCH BONUS + BRIEF DISPATCHER">
       <div class="container">
-        <div class="coupon-banner reveal" id="couponBanner" role="button" tabindex="0" title="Нажмите, чтобы скопировать запрос на бесплатный пробник">
-          <div class="coupon-banner__shine" aria-hidden="true"></div>
-          <div class="coupon-banner__left">
-            <span class="coupon-tag mono">ДЕЙСТВУЕТ НА ЛЮБОЙ ТАРИФ · SHIFT-FREE</span>
-            <h3>Бесплатный живой пробник под ваш бизнес — 0 ₽</h3>
-            <p>Для Базового, Среднего и Ультра — без предоплаты. Нажмите на купон, чтобы скопировать сообщение и получить тестовый сайт за 1–2 дня.</p>
+        <!-- INTERACTIVE CANVAS SCRATCH-OFF BONUS CARD (СТИРАЙ МЫШКОЙ ИЛИ ПАЛЬЦЕМ!) -->
+        <div class="scratch-banner reveal" id="scratchBanner">
+          <div class="scratch-banner__left">
+            <span class="coupon-tag mono">ИНТЕРАКТИВНАЯ СКРЕТЧ-КАРТА · SHIFT BONUS</span>
+            <h3>Сотрите защитный слой — внутри ваш бонус к запуску</h3>
+            <p>Поводите мышкой или пальцем по серебристой карточке справа. Работает на Базовом, Среднем и Ультра тарифах.</p>
+            <div class="scratch-controls">
+              <span class="mono scratch-pct" id="scratchPctText">Стёрто: 0%</span>
+              <button type="button" class="btn btn--ghost btn--sm" id="scratchRevealAllBtn">Стереть всё сразу</button>
+              <button type="button" class="btn btn--accent btn--sm ripple-btn" id="scratchClaimBtn" hidden>Забрать бонус в MAX →</button>
+            </div>
           </div>
-          <div class="coupon-banner__right">
-            <span class="coupon-code mono">SHIFT-0₽</span>
-            <small>Нажмите, чтобы скопировать</small>
+
+          <div class="scratch-card-wrap" id="scratchCardWrap">
+            <div class="scratch-prize">
+              <span class="mono scratch-prize__code">SHIFT-0₽ + .RU</span>
+              <strong>Пробник 0 ₽ + домен .ru в подарок</strong>
+              <small>Настройка домена и HTTPS за наш счёт</small>
+            </div>
+            <canvas id="scratchCanvas" width="340" height="132" aria-label="Скретч-карта — сотрите защитный слой"></canvas>
           </div>
         </div>
 
@@ -992,8 +1228,8 @@
       </div>
     </section>
 
-    <!-- 08 · 2-COLUMN FAQ -->
-    <section class="section section--dark" id="faq" data-xray="FAQ // 6 HONEST ANSWERS">
+    <!-- 09 · 2-COLUMN FAQ -->
+    <section class="section section--elev" id="faq" data-xray="FAQ // 6 HONEST ANSWERS">
       <div class="container">
         <div class="section-head section-head--center reveal">
           <span class="kicker mono">08 · ЧЕСТНЫЕ ОТВЕТЫ</span>
@@ -1112,6 +1348,6 @@
   <!-- TOAST -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>
