@@ -598,9 +598,9 @@
       title: 'ЭСКАРП · Снегоходные туры',
       desc: 'Живая погода Губахи через API с автоподбором одежды, 2D-профиль высот хребта с ползунком, конструктор именных PNG-сертификатов, снегопад и калькулятор брони.',
       tags: ['Погода API', '2D-рельеф', 'PNG-сертификат', '30 дн. правок'],
-      url: 'https://ord1nary19.github.io/gubaha-snegohod/?v=2',
+      url: 'https://ord1nary19.github.io/gubaha-snegohod/?v=6',
       shortUrl: 'ord1nary19.github.io/gubaha-snegohod',
-      gradient: 'linear-gradient(135deg, #0D1E2E 0%, #163954 58%, #38BDF8 100%)'
+      thumb: 'case-gubaha.jpg'
     },
     {
       id: 'magnat',
@@ -611,9 +611,9 @@
       title: 'МАГНАТ · Интерактивный шоурум',
       desc: 'Полноэкранный Hero с 3 живыми сценами, виртуальный шоурум с точками прямо на фото мебели, каталог с выбором оттенков, 3D-подбор ткани, рассрочка, статус 2 салонов и ПИН-админка.',
       tags: ['Шоурум с точками', '3D-ткани', 'Рассрочка', 'Админка ПИН'],
-      url: 'https://ord1nary19.github.io/magnat-mebel-perm/?v=4',
+      url: 'https://ord1nary19.github.io/magnat-mebel-perm/?v=5',
       shortUrl: 'ord1nary19.github.io/magnat-mebel-perm',
-      gradient: 'linear-gradient(135deg, #161310 0%, #2D241C 58%, #C99A63 100%)'
+      thumb: 'case-magnat.jpg'
     },
     {
       id: 'hameleon',
@@ -626,7 +626,7 @@
       tags: ['4 живые палитры', 'Калькулятор + фото', 'Админка ПИН', 'Домен .ru'],
       url: 'https://ord1nary19.github.io/hameleon-kuhni/',
       shortUrl: 'ord1nary19.github.io/hameleon-kuhni',
-      gradient: 'linear-gradient(135deg, #121A11 0%, #24391D 58%, #82C91E 100%)'
+      thumb: 'case-hameleon.jpg'
     },
     {
       id: 'bankrotstvo',
@@ -639,7 +639,7 @@
       tags: ['Квиз + PDF-план', 'Тренажёр ФЗ-230', 'Ночной режим', 'MAX'],
       url: 'https://ord1nary19.github.io/bankrotstvo-74/?v=6',
       shortUrl: 'ord1nary19.github.io/bankrotstvo-74',
-      gradient: 'linear-gradient(135deg, #11202B 0%, #193D38 60%, #10B981 100%)'
+      thumb: 'case-bankrotstvo.jpg'
     },
     {
       id: 'zoomir',
@@ -652,7 +652,7 @@
       tags: ['Каталог', 'Корзина -10%', 'Админка товаров'],
       url: 'https://ord1nary19.github.io/zoomir-orsk/',
       shortUrl: 'ord1nary19.github.io/zoomir-orsk',
-      gradient: 'linear-gradient(135deg, #13211E 0%, #1D453B 60%, #E09F3E 100%)'
+      thumb: 'case-zoomir.jpg'
     },
     {
       id: 'travla',
@@ -665,7 +665,7 @@
       tags: ['Прайс-лист', 'Расчёт + фото', 'Быстрый старт'],
       url: 'https://ord1nary19.github.io/travla-klopov-74/?v=7',
       shortUrl: 'ord1nary19.github.io/travla-klopov-74',
-      gradient: 'linear-gradient(135deg, #0D1C36 0%, #1A407A 60%, #3B82F6 100%)'
+      thumb: 'case-travla.jpg'
     },
     {
       id: 'gladiator',
@@ -678,7 +678,7 @@
       tags: ['Расписание', 'Запись онлайн', 'Визитка'],
       url: 'https://ord1nary19.github.io/gladiator-sambo/',
       shortUrl: 'ord1nary19.github.io/gladiator-sambo',
-      gradient: 'linear-gradient(135deg, #1D1014 0%, #4A1921 60%, #DC2626 100%)'
+      thumb: 'case-gladiator.jpg'
     }
   ];
 
@@ -692,7 +692,8 @@
         const pillCls = c.tier === 'prem' ? 'case-tier-pill--prem' : c.tier === 'opt' ? 'case-tier-pill--opt' : '';
         return `
           <article class="case-card spotlight-card ${c.tier === 'prem' ? 'case-card--prem' : ''}">
-            <div class="case-preview-top" style="background: ${c.gradient}">
+            <div class="case-preview-top js-open-live" data-cid="${c.id}" role="button" tabindex="0" title="Открыть живой предпросмотр ${c.title}">
+              <img src="${c.thumb}" alt="Превью сайта ${c.title}" class="case-thumb-img" loading="lazy" />
               <div class="case-preview-top__row">
                 <span class="case-tier-pill ${pillCls}">${c.tierLabel}</span>
                 <span class="case-price-tag">${c.price}</span>
