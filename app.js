@@ -1208,11 +1208,11 @@
       id: 'shift-ultra',
       tier: 'prem',
       tierLabel: 'Ультра · Эталон',
-      price: '8 500 – 12 000 ₽',
+      price: '9 500 – 14 000 ₽',
       niche: 'Вы сейчас на сайте Ультра-класса',
       title: 'SHIFT STUDIO · Флагман (этот сайт)',
-      desc: 'Максимальный уровень интерактива: 3D-физика бейджа, X-Ray инспектор с FPS, командное меню ⌘K, симулятор с ПИН-админкой, 5-точечная анатомия, пульт окупаемости, скретч-карта и музыкальные гирлянды.',
-      tags: ['X-Ray + ⌘K', '3D-физика + SFX', 'Симулятор + ПИН', 'Скретч-карта + 30 дн.'],
+      desc: 'Максимальный уровень интерактива: 3D-физика бейджа, X-Ray инспектор с FPS, командное меню ⌘K, симулятор с ПИН-админкой, 5-точечная анатомия, пульт окупаемости, скретч-карта, гирлянды и домен .ru в цене.',
+      tags: ['Домен .ru в цене', 'X-Ray + ⌘K', '3D-физика + SFX', 'Симулятор + ПИН'],
       url: '#playground',
       shortUrl: 'ord1nary19.github.io/shift-studio',
       thumb: 'case-shift.jpg',
@@ -1221,21 +1221,21 @@
     {
       id: 'gubaha',
       tier: 'opt',
-      tierLabel: 'Средний · Свежий кейс',
-      price: '5 000 – 7 500 ₽',
+      tierLabel: 'Средний · Живой .ru',
+      price: '6 000 – 9 000 ₽',
       niche: 'Туризм · Прокат снегоходов · Губаха',
       title: 'ДОЛИНА ПРОКАТ · Снегоходные туры',
-      desc: 'Фирменный SVG-логотип, 7 маршрутов с точными ценами и километражем, 40 реальных фото и 3 видео, калькулятор с арендой экипировки, именной PNG-сертификат, MAX + ВК и админка цен с телефона.',
-      tags: ['40 фото + 3 видео', 'Аренда экипировки', 'PNG-сертификат', 'MAX + ВК'],
-      url: 'https://ord1nary19.github.io/gubaha-snegohod/?v=16',
-      shortUrl: 'ord1nary19.github.io/gubaha-snegohod',
+      desc: 'Фирменный SVG-логотип, 7 маршрутов с точными ценами и километражем, 40 реальных фото и 3 видео, калькулятор с арендой экипировки, именной PNG-сертификат, MAX + ВК, домен .ru и админка цен с телефона.',
+      tags: ['Домен .ru', '40 фото + 3 видео', 'Аренда экипировки', 'PNG-сертификат'],
+      url: 'https://dolina-prokat.ru/',
+      shortUrl: 'dolina-prokat.ru',
       thumb: 'case-gubaha.jpg?v=9'
     },
     {
       id: 'magnat',
       tier: 'opt',
       tierLabel: 'Средний · Новинка',
-      price: '5 000 – 7 500 ₽',
+      price: '6 000 – 9 000 ₽',
       niche: 'Мебельный салон · Пермь',
       title: 'МАГНАТ · Интерактивный шоурум',
       desc: 'Полноэкранный Hero с 3 живыми сценами, виртуальный шоурум с точками прямо на фото мебели, каталог с выбором оттенков, 3D-подбор ткани, рассрочка, статус 2 салонов и ПИН-админка.',
@@ -1248,7 +1248,7 @@
       id: 'hameleon',
       tier: 'opt',
       tierLabel: 'Средний · Эталон',
-      price: '5 000 – 7 500 ₽',
+      price: '6 000 – 9 000 ₽',
       niche: 'Мебель и кухни на заказ · Оренбург',
       title: 'Салон кухонь «Хамелеон»',
       desc: 'Брендовый шоурум: живой переключатель «Эффект Хамелеона» (4 цветовые палитры), калькулятор кухни с загрузкой фото помещения и управление ценами с телефона.',
@@ -1261,7 +1261,7 @@
       id: 'bankrotstvo',
       tier: 'opt',
       tierLabel: 'Средний',
-      price: '5 000 – 7 500 ₽',
+      price: '6 000 – 9 000 ₽',
       niche: 'Юридические услуги · ФЗ-127',
       title: 'Спокойный выход · Банкротство',
       desc: 'Мягкий квиз на 5 шагов с личным PDF-планом, симулятор «До / После», тренажёр ответов коллекторам, расчёт прожиточного минимума и ночной режим.',
@@ -1274,7 +1274,7 @@
       id: 'zoomir',
       tier: 'opt',
       tierLabel: 'Средний',
-      price: '5 000 – 7 500 ₽',
+      price: '6 000 – 9 000 ₽',
       niche: 'Розничный магазин · Орск',
       title: 'ЗООМИР · Витрина магазина',
       desc: 'Удобный каталог-витрина по категориям и готовым наборам, сборщик заказа со скидкой 10% прямо в ВК и мобильная админка товаров, цен и наличия.',
@@ -1287,7 +1287,7 @@
       id: 'travla',
       tier: 'base',
       tierLabel: 'Базовый · Эталон',
-      price: '2 500 – 4 000 ₽',
+      price: '3 500 – 5 500 ₽',
       niche: 'Срочные выездные услуги · Челябинск',
       title: 'Дезинфекция и обработка 74',
       desc: 'Чистый рабочий лендинг под горячий спрос: понятный прайс по комнатам, расчёт стоимости с прикреплением фото, памятка подготовки и быстрые заявки.',
@@ -1300,7 +1300,7 @@
       id: 'gladiator',
       tier: 'base',
       tierLabel: 'Базовый',
-      price: '2 500 – 4 000 ₽',
+      price: '3 500 – 5 500 ₽',
       niche: 'Спортивный клуб · Магнитогорск',
       title: 'Клуб самбо «Гладиатор»',
       desc: 'Чёткий одностраничник для спортивной секции: направления тренировок, расписание групп, блок тренеров и быстрая запись на пробную тренировку.',
@@ -1868,16 +1868,16 @@
 
   /* ---------------- 05 · CALCULATOR WITH ODOMETER ROLL ---------------- */
   const BASE_TYPES = {
-    landing: { label: 'Сайт услуг / визитка', price: 2500, days: '1 день' },
-    quiz: { label: 'Сайт с квизом / расчётом', price: 3500, days: '1–2 дня' },
-    catalog: { label: 'Витрина / магазин товаров', price: 4500, days: '2 дня' },
-    flagship: { label: 'Ультра-флагман с эксклюзивом', price: 7500, days: '2–3 дня' }
+    landing: { label: 'Сайт услуг / визитка', price: 3500, days: '1 день' },
+    quiz: { label: 'Сайт с квизом / расчётом', price: 4500, days: '1–2 дня' },
+    catalog: { label: 'Витрина / магазин товаров', price: 5500, days: '2 дня' },
+    flagship: { label: 'Ультра-флагман с эксклюзивом + домен .ru', price: 9500, days: '2–3 дня' }
   };
 
   let calcType = 'quiz';
-  let currentRecBenchmarkId = 'hameleon';
+  let currentRecBenchmarkId = 'gubaha';
   let lastCalcSummary = '';
-  let displayedPrice = 6500;
+  let displayedPrice = 7500;
   let priceAnimId = null;
 
   function animatePriceTo(target) {
@@ -1936,33 +1936,43 @@
     let hasUltra = false;
 
     document.querySelectorAll('#calcChecks input[type="checkbox"]').forEach((cb) => {
+      if (cb.checked && cb.getAttribute('data-opt') === 'ultra') hasUltra = true;
+    });
+
+    const isUltraCalc = calcType === 'flagship' || hasUltra;
+    if (isUltraCalc) {
+      features.push('Свой домен .ru на 1 год и HTTPS уже включены в стоимость (0 ₽)');
+    }
+
+    document.querySelectorAll('#calcChecks input[type="checkbox"]').forEach((cb) => {
       if (cb.checked) {
+        const opt = cb.getAttribute('data-opt');
+        if (opt === 'domain' && isUltraCalc) return;
         total += Number(cb.getAttribute('data-add') || 0);
         features.push(cb.getAttribute('data-label'));
-        if (cb.getAttribute('data-opt') === 'ultra') hasUltra = true;
       }
     });
 
-    if (total > 12000) total = 12000;
+    if (total > 14000) total = 14000;
 
-    let tierName = 'БАЗОВЫЙ (2.5–4к)';
+    let tierName = 'БАЗОВЫЙ (3.5–5.5к)';
     let levelText = `Базовый · ${base.days}`;
     let fillPct = 34;
     let benchId = 'travla';
     let benchName = 'Дезинфекция 74 (Базовый)';
 
-    if (calcType === 'flagship' || hasUltra || total >= 8500) {
-      tierName = 'УЛЬТРА · ФЛАГМАН (8.5–12к)';
+    if (isUltraCalc || total >= 9500) {
+      tierName = 'УЛЬТРА · ФЛАГМАН (9.5–14к · .RU В ЦЕНЕ)';
       levelText = 'Ультра · 2–3 дня';
       fillPct = 96;
       benchId = 'shift-ultra';
       benchName = 'SHIFT STUDIO · Этот сайт (Ультра)';
-    } else if (total >= 4500 || calcType === 'quiz' || calcType === 'catalog') {
-      tierName = 'СРЕДНИЙ · ВСЁ ВКЛЮЧЕНО (5–7.5к)';
+    } else if (total >= 6000 || calcType === 'quiz' || calcType === 'catalog') {
+      tierName = 'СРЕДНИЙ · ВСЁ ДЛЯ ПРОДАЖ (6–9к)';
       levelText = 'Средний · 1–2 дня';
       fillPct = 66;
-      benchId = 'hameleon';
-      benchName = 'Кухни «Хамелеон» (Средний)';
+      benchId = 'gubaha';
+      benchName = 'ДОЛИНА ПРОКАТ · dolina-prokat.ru (Средний)';
     }
 
     currentRecBenchmarkId = benchId;
